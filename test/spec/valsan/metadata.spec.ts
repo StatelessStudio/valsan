@@ -1,4 +1,4 @@
-import 'jasmine';
+import { describe, expect, it } from 'vitest';
 import {
 	AlphaValidator,
 	AlphanumericValidator,
@@ -62,25 +62,22 @@ class EmptyMetadataValSan extends ValSan<string, string> {
 }
 
 describe('ValSan metadata', () => {
-	it(
-		'provides optional metadata overrides and preserves Valsan defaults',
-		() => {
-			const defaults = new MacAddressValSan();
-			expect(defaults.getTitle()).toBe('MAC Address');
-			expect(defaults.getDescription()).toContain('colon-separated');
+	it('provides optional metadata overrides and preserves Valsan defaults', () => {
+		const defaults = new MacAddressValSan();
+		expect(defaults.getTitle()).toBe('MAC Address');
+		expect(defaults.getDescription()).toContain('colon-separated');
 
-			const customized = new MacAddressValSan({
-				title: 'Wireless adapter',
-				description: 'The MAC address of the Wi-Fi NIC',
-			});
-			expect(customized.getTitle()).toBe('Wireless adapter');
-			expect(customized.getDescription()).toBe(
-				'The MAC address of the Wi-Fi NIC'
-			);
-			expect(new TestValSan().getTitle()).toBe('TestValSan');
-			expect(new TestValSan().getDescription()).toBeUndefined();
-		}
-	);
+		const customized = new MacAddressValSan({
+			title: 'Wireless adapter',
+			description: 'The MAC address of the Wi-Fi NIC',
+		});
+		expect(customized.getTitle()).toBe('Wireless adapter');
+		expect(customized.getDescription()).toBe(
+			'The MAC address of the Wi-Fi NIC'
+		);
+		expect(new TestValSan().getTitle()).toBe('TestValSan');
+		expect(new TestValSan().getDescription()).toBeUndefined();
+	});
 
 	it('preserves metadata overrides when copying', () => {
 		const original = new MacAddressValSan();
@@ -135,10 +132,10 @@ describe('ValSan metadata', () => {
 			[composed, 'composed'],
 		] as const) {
 			expect(valSan.getExample()).toBe(example);
-			expect(valSan.copy({ isOptional: true }).getExample())
-				.toBe(example);
-			expect(valSan.copy({ example: 'replacement' }).getExample())
-				.toBe('replacement');
+			expect(valSan.copy({ isOptional: true }).getExample()).toBe(example);
+			expect(valSan.copy({ example: 'replacement' }).getExample()).toBe(
+				'replacement'
+			);
 			expect(valSan.getExample()).toBe(example);
 		}
 
@@ -155,24 +152,22 @@ describe('ValSan metadata', () => {
 
 		expect(original.getExample()).toBe('custom default');
 		expect(copy.getExample()).toBe('custom override');
-		expect(new CustomExampleValSan({ example: 'option' }).getExample())
-			.toBe('option');
+		expect(new CustomExampleValSan({ example: 'option' }).getExample()).toBe(
+			'option'
+		);
 	});
 
-	it(
-		'combines explicit descriptions with rule helper text',
-		() => {
-			const valSan = new MinValidator({
-				min: 4,
-				description: 'An item count.',
-			});
+	it('combines explicit descriptions with rule helper text', () => {
+		const valSan = new MinValidator({
+			min: 4,
+			description: 'An item count.',
+		});
 
-			expect(valSan.getDescription()).toBe('An item count.');
-			expect(valSan.getValidationDescription()).toBe(
-				'An item count.\nNumber\nMinimum value: 4'
-			);
-		}
-	);
+		expect(valSan.getDescription()).toBe('An item count.');
+		expect(valSan.getValidationDescription()).toBe(
+			'An item count.\nNumber\nMinimum value: 4'
+		);
+	});
 
 	it('includes helper text from every composed step', () => {
 		const valSan = new ComposedValSan(
@@ -180,63 +175,54 @@ describe('ValSan metadata', () => {
 				new MinLengthValidator({ minLength: 4 }),
 				new MaxLengthValidator({ maxLength: 12 }),
 			],
-			{ description: 'The person\'s preferred nickname' }
+			{ description: "The person's preferred nickname" }
 		);
 
 		expect(valSan.getValidationDescription()).toEqual(
-			'The person\'s preferred nickname\n' +
-			'Minimum length: 4\n' +
-			'Maximum length: 12'
+			"The person's preferred nickname\n" +
+				'Minimum length: 4\n' +
+				'Maximum length: 12'
 		);
 	});
 
-	it(
-		'uses the merged rules for composed validation descriptions',
-		() => {
-			const composed = new ComposedValSan([
-				new MinLengthValidator({ minLength: 4 }),
-				new MinLengthValidator({ minLength: 8 }),
-			]);
+	it('uses the merged rules for composed validation descriptions', () => {
+		const composed = new ComposedValSan([
+			new MinLengthValidator({ minLength: 4 }),
+			new MinLengthValidator({ minLength: 8 }),
+		]);
 
-			expect(composed.getValidationDescription()).toBe(
-				'A value that satisfies each configured Valsan ' +
-					'step in sequence.\n' +
-					'Minimum length: 4'
-			);
-		}
-	);
+		expect(composed.getValidationDescription()).toBe(
+			'A value that satisfies each configured Valsan ' +
+				'step in sequence.\n' +
+				'Minimum length: 4'
+		);
+	});
 
-	it(
-		'uses overridden rules for composed validation descriptions',
-		() => {
-			class CustomComposedValSan extends ComposedValSan<
-				string,
-				string
-			> {
-				override rules() {
-					return {
-						custom: {
-							code: 'custom',
-							user: {
-								helperText: 'A customized composed value',
-								errorMessage: 'Invalid customized value',
-							},
+	it('uses overridden rules for composed validation descriptions', () => {
+		class CustomComposedValSan extends ComposedValSan<string, string> {
+			override rules() {
+				return {
+					custom: {
+						code: 'custom',
+						user: {
+							helperText: 'A customized composed value',
+							errorMessage: 'Invalid customized value',
 						},
-					};
-				}
+					},
+				};
 			}
-
-			const composed = new CustomComposedValSan([
-				new MinLengthValidator({ minLength: 4 }),
-			]);
-
-			expect(composed.getValidationDescription()).toBe(
-				'A value that satisfies each configured Valsan ' +
-					'step in sequence.\n' +
-					'A customized composed value'
-			);
 		}
-	);
+
+		const composed = new CustomComposedValSan([
+			new MinLengthValidator({ minLength: 4 }),
+		]);
+
+		expect(composed.getValidationDescription()).toBe(
+			'A value that satisfies each configured Valsan ' +
+				'step in sequence.\n' +
+				'A customized composed value'
+		);
+	});
 
 	it('excludes generic type helper text from validation descriptions', () => {
 		const valSan = new MinLengthValidator({ minLength: 4 });
@@ -248,8 +234,9 @@ describe('ValSan metadata', () => {
 	});
 
 	it('returns undefined without description or useful helper text', () => {
-		expect(new EmptyMetadataValSan().getValidationDescription())
-			.toBeUndefined();
+		expect(
+			new EmptyMetadataValSan().getValidationDescription()
+		).toBeUndefined();
 	});
 
 	it('includes distinct user and developer helper text', () => {
@@ -320,11 +307,8 @@ describe('ValSan metadata', () => {
 		];
 
 		for (const valSan of valsans) {
-			expect(valSan.getTitle()).withContext(valSan.constructor.name)
-				.toBeTruthy();
-			expect(valSan.getDescription())
-				.withContext(valSan.constructor.name)
-				.toBeTruthy();
+			expect(valSan.getTitle(), valSan.constructor.name).toBeTruthy();
+			expect(valSan.getDescription(), valSan.constructor.name).toBeTruthy();
 		}
 	});
 });

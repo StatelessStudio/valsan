@@ -23,15 +23,15 @@ export interface ValidationResult {
 
 export type SanitizeResult<T> =
 	| {
-		success: true;
-		data: T;
-		errors: [];
-	}
+			success: true;
+			data: T;
+			errors: [];
+	  }
 	| {
-		success: false;
-		data?: never;
-		errors: ValidationError[];
-	};
+			success: false;
+			data?: never;
+			errors: ValidationError[];
+	  };
 
 export interface ValSanOptions {
 	/**
@@ -83,12 +83,13 @@ export interface RunsLikeAValSan<TInput = unknown, TOutput = TInput> {
 }
 
 export abstract class ValSan<
-		TInput = unknown,
-		TOutput = TInput,
-		TNormalized = TInput | TOutput,
-	>
+	TInput = unknown,
+	TOutput = TInput,
+	TNormalized = TInput | TOutput,
+>
 	extends BaseValSan<TInput, TOutput>
-	implements RunsLikeAValSan<TInput, TOutput> {
+	implements RunsLikeAValSan<TInput, TOutput>
+{
 	public constructor(public override readonly options: ValSanOptions = {}) {
 		super();
 	}

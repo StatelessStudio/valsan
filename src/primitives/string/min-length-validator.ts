@@ -51,8 +51,7 @@ export class MinLengthValidator extends ValSan<string, string> {
 				user: {
 					helperText: `Minimum length: ${this.minLength}`,
 					errorMessage:
-						`Input must be at least ${this.minLength} ` +
-						'character(s)',
+						`Input must be at least ${this.minLength} ` + 'character(s)',
 				},
 				context: {
 					minLength: this.minLength,

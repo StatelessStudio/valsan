@@ -3,15 +3,16 @@ function canonicalDecimal(input: string): string {
 	const negative = coefficient.startsWith('-');
 	const unsigned = coefficient.replace(/^[+-]/, '');
 	const dotIndex = unsigned.indexOf('.');
-	const fractionLength =
-		dotIndex === -1 ? 0 : unsigned.length - dotIndex - 1;
+	const fractionLength = dotIndex === -1 ? 0 : unsigned.length - dotIndex - 1;
 	const digits = unsigned.replace('.', '').replace(/^0+/, '');
 	if (digits === '') {
 		return '0';
 	}
 
 	const significant = digits.replace(/0+$/, '');
-	const scale = BigInt(exponent) - BigInt(fractionLength) +
+	const scale =
+		BigInt(exponent) -
+		BigInt(fractionLength) +
 		BigInt(digits.length - significant.length);
 	return `${negative ? '-' : ''}${significant}e${scale}`;
 }

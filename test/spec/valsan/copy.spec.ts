@@ -1,4 +1,4 @@
-import 'jasmine';
+import { describe, expect, it } from 'vitest';
 import { ComposedValSan } from '../../../src';
 import { TestValSan, TypeTransformValSan } from './test-implementations';
 
@@ -15,9 +15,7 @@ describe('ValSan - Copy', () => {
 		const original = new TestValSan({ isOptional: false });
 		const copy = original.copy({ isOptional: true });
 
-		const originalResult = await original.run(
-			undefined
-		);
+		const originalResult = await original.run(undefined);
 		expect(originalResult.success).toBe(false);
 
 		const copyResult = await copy.run(undefined);
@@ -48,9 +46,7 @@ describe('ComposedValSan - Copy', () => {
 		});
 
 		const copy = original.copy({ isOptional: true });
-		const originalResult = await original.run(
-			undefined
-		);
+		const originalResult = await original.run(undefined);
 
 		expect(originalResult.success).toBe(false);
 		const copyResult = await copy.run(undefined);

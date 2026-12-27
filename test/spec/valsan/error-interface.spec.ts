@@ -1,4 +1,4 @@
-import 'jasmine';
+import { describe, expect, it } from 'vitest';
 import { ValSan, ValidationResult } from '../../../src';
 import { NormalizingValSan } from './test-implementations';
 

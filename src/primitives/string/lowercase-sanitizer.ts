@@ -26,9 +26,7 @@ export class LowercaseSanitizer extends ValSan<string, string> {
 		};
 	}
 
-	protected override async validate(
-		input: string
-	): Promise<ValidationResult> {
+	protected override async validate(input: string): Promise<ValidationResult> {
 		if (!isString(input)) {
 			return this.fail([this.rules().string]);
 		}

@@ -11,8 +11,7 @@ export interface EnumValidatorOptions<T> extends ValSanOptions {
 export class EnumValidator<T> extends ValSan<T, T> {
 	override type: ValSanTypes = 'unknown';
 	override title = 'Enumeration';
-	override description =
-		'One of the configured allowed values.';
+	override description = 'One of the configured allowed values.';
 
 	protected readonly allowedValues: readonly T[];
 
@@ -28,8 +27,7 @@ export class EnumValidator<T> extends ValSan<T, T> {
 				user: {
 					helperText: 'Values: ' + this.allowedValues.join(', '),
 					errorMessage:
-						'Value must be one of: ' +
-						this.allowedValues.join(', '),
+						'Value must be one of: ' + this.allowedValues.join(', '),
 				},
 				context: {
 					allowedValues: this.allowedValues,

@@ -7,8 +7,7 @@ import { MaxLengthValidator } from './max-length-validator';
 import { ValSanTypes } from '../../types/types';
 
 export interface LengthValidatorOptions
-	extends ComposedValSanOptions,
-		MinLengthValidatorOptions {
+	extends ComposedValSanOptions, MinLengthValidatorOptions {
 	maxLength?: number;
 }
 

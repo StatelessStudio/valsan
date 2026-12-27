@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 // eslint-disable-next-line max-len
 import { MacAddressValSan } from '../../../../src/primitives/network/mac-address-valsan';
 

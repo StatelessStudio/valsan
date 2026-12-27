@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { LengthValidator } from '../../../../src/primitives/string';
 
 describe('LengthValidator', () => {

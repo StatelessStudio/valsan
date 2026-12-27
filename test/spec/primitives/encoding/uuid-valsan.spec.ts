@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { UuidValSan } from '../../../../src/primitives';
 
 describe('UuidValSan', () => {
@@ -53,18 +54,14 @@ describe('UuidValSan', () => {
 
 	it('rejects UUID with wrong segment lengths', async () => {
 		const validator = new UuidValSan();
-		const result = await validator.run(
-			'550e8400-e29b-41d4-a716-4466554400'
-		);
+		const result = await validator.run('550e8400-e29b-41d4-a716-4466554400');
 		expect(result.success).toBe(false);
 		expect(result.errors[0].code).toBe('uuid');
 	});
 
 	it('rejects UUID with invalid characters', async () => {
 		const validator = new UuidValSan();
-		const result = await validator.run(
-			'550e8400-e29b-41d4-a716-44665544000g'
-		);
+		const result = await validator.run('550e8400-e29b-41d4-a716-44665544000g');
 		expect(result.success).toBe(false);
 		expect(result.errors[0].code).toBe('uuid');
 	});
@@ -80,7 +77,7 @@ describe('UuidValSan', () => {
 	it('rejects number input', async () => {
 		const validator = new UuidValSan();
 		const num: unknown = 123456;
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+
 		const result = await validator.run(num as any); // eslint-disable-line
 		expect(result.success).toBe(false);
 		expect(result.errors[0].code).toBe('string');
@@ -89,7 +86,7 @@ describe('UuidValSan', () => {
 	it('rejects array input', async () => {
 		const validator = new UuidValSan();
 		const arr: unknown = [validUuidV4];
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+
 		const result = await validator.run(arr as any); // eslint-disable-line
 		expect(result.success).toBe(false);
 		expect(result.errors[0].code).toBe('string');
@@ -98,7 +95,7 @@ describe('UuidValSan', () => {
 	it('rejects object input', async () => {
 		const validator = new UuidValSan();
 		const obj: unknown = { uuid: validUuidV4 };
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+
 		const result = await validator.run(obj as any); // eslint-disable-line
 		expect(result.success).toBe(false);
 		expect(result.errors[0].code).toBe('string');
@@ -131,7 +128,7 @@ describe('UuidValSan', () => {
 			'550e8400-e29b-41d4-c716-446655440000',
 		]) {
 			const result = await validator.run(input);
-			expect(result.success).withContext(input).toBe(false);
+			expect(result.success, input).toBe(false);
 			expect(result.errors[0].code).toBe('uuid');
 		}
 	});

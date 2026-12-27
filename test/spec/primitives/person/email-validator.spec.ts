@@ -1,4 +1,4 @@
-import 'jasmine';
+import { describe, expect, it } from 'vitest';
 import { EmailValidator } from '../../../../src';
 
 describe('EmailValidator', () => {
@@ -108,10 +108,14 @@ describe('EmailValidator', () => {
 	it('rejects malformed local parts and domain labels', async () => {
 		const validator = new EmailValidator();
 		for (const input of [
-			'user@-example..com', 'user@example-.com',
-			'user@example..com', 'user@.example.com',
-			'user@example.com.', '.user@example.com',
-			'user.@example.com', 'user..name@example.com',
+			'user@-example..com',
+			'user@example-.com',
+			'user@example..com',
+			'user@.example.com',
+			'user@example.com.',
+			'.user@example.com',
+			'user.@example.com',
+			'user..name@example.com',
 			`${'a'.repeat(65)}@example.com`,
 			`user@${'a'.repeat(64)}.com`,
 			`user@example.${'a'.repeat(64)}`,
@@ -119,7 +123,7 @@ describe('EmailValidator', () => {
 				`${'d'.repeat(63)}.com`,
 		]) {
 			const result = await validator.run(input);
-			expect(result.success).withContext(input).toBe(false);
+			expect(result.success, input).toBe(false);
 			expect(result.errors[0].code).toBe('email_format');
 		}
 	});
@@ -169,7 +173,7 @@ describe('EmailValidator', () => {
 			'user@',
 		]) {
 			const result = await validator.run(input);
-			expect(result.success).withContext(input).toBe(false);
+			expect(result.success, input).toBe(false);
 			expect(result.errors[0].code).toBe('email_format');
 		}
 	});

@@ -1,1 +1,1 @@
-export { ArrayValSan, ArrayValSanOptions } from './array-valsan';
+export { ArrayValSan, type ArrayValSanOptions } from './array-valsan';

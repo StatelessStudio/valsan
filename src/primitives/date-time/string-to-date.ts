@@ -38,8 +38,7 @@ export class StringToDateValSan extends ValSan<
 	override format = 'date';
 	override example = '2024-01-15';
 
-	private static readonly isoDatePattern =
-		/^\d{4}-\d{2}-\d{2}$/;
+	private static readonly isoDatePattern = /^\d{4}-\d{2}-\d{2}$/;
 
 	override rules() {
 		return {
@@ -57,9 +56,7 @@ export class StringToDateValSan extends ValSan<
 		};
 	}
 
-	override async normalize(
-		input: string | number | Date
-	): Promise<Date> {
+	override async normalize(input: string | number | Date): Promise<Date> {
 		if (input instanceof Date) {
 			return new Date(input.getTime());
 		}

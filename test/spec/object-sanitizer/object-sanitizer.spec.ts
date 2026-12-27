@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { ObjectSanitizer, ObjectSchema } from '../../../src';
 import { EmailValidator } from '../../../src/primitives/person/email-validator';
 // eslint-disable-next-line max-len

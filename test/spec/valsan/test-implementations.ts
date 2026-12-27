@@ -113,7 +113,7 @@ export class ThrowingNonErrorValSan extends ValSan<string, string> {
 	}
 
 	async sanitize(): Promise<string> {
-		throw 'String error'; // eslint-disable-line no-throw-literal
+		throw 'String error';
 	}
 }
 
@@ -177,8 +177,7 @@ export class MinLengthValSan extends ValSan<string, string> {
 				code: 'min_len',
 				user: {
 					errorMessage:
-						`Input must be at least ${this.minLength} ` +
-						'characters',
+						`Input must be at least ${this.minLength} ` + 'characters',
 					helperText: '',
 				},
 				context: { minLength: this.minLength },
@@ -399,9 +398,8 @@ interface EmailValSanOptions extends ComposedValSanOptions {
 
 export class ConfigurableEmailValSan extends ComposedValSan<string, string> {
 	constructor(options: EmailValSanOptions = {}) {
-		const steps: Array<
-			TrimSanitizer | LowercaseSanitizer | EmailFormatValSan
-		> = [new TrimSanitizer()];
+		const steps: Array<TrimSanitizer | LowercaseSanitizer | EmailFormatValSan> =
+			[new TrimSanitizer()];
 
 		if (!options.allowUppercase) {
 			steps.push(new LowercaseSanitizer());
@@ -427,9 +425,7 @@ export class ConfigurableEmailValSan extends ComposedValSan<string, string> {
 					errors: [
 						{
 							code: 'INVALID_DOMAIN',
-							message:
-								'Email must be from domain ' +
-								`${opts.customDomain}`,
+							message: 'Email must be from domain ' + opts.customDomain,
 							context: { expectedDomain: opts.customDomain },
 						},
 					],
@@ -525,9 +521,7 @@ export class EmailWithLengthValSan extends ComposedValSan<string, string> {
 		}
 
 		if (options.maxLength !== undefined) {
-			steps.push(
-				new MaxLengthValidator({ maxLength: options.maxLength })
-			);
+			steps.push(new MaxLengthValidator({ maxLength: options.maxLength }));
 		}
 
 		steps.push(new LowercaseSanitizer(), new EmailFormatValSan());

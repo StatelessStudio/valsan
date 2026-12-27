@@ -88,11 +88,7 @@ export class ObjectValSan extends ValSan<
 			return this.checkRequired(input);
 		}
 
-		if (
-			typeof input !== 'object' ||
-			input === null ||
-			Array.isArray(input)
-		) {
+		if (typeof input !== 'object' || input === null || Array.isArray(input)) {
 			return {
 				success: false,
 				errors: [
@@ -107,15 +103,13 @@ export class ObjectValSan extends ValSan<
 		const errors: ValidationError[] = [];
 		const schema = options.schema;
 		const stripAdditionalProperties = options.stripAdditionalProperties;
-		const output = Object.create(
-			Object.getPrototypeOf(input)
-		) as Record<string, unknown>;
+		const output = Object.create(Object.getPrototypeOf(input)) as Record<
+			string,
+			unknown
+		>;
 
 		for (const key of Object.keys(input)) {
-			if (
-				stripAdditionalProperties &&
-				!Object.hasOwn(schema, key)
-			) {
+			if (stripAdditionalProperties && !Object.hasOwn(schema, key)) {
 				continue;
 			}
 
@@ -149,10 +143,7 @@ export class ObjectValSan extends ValSan<
 			}
 		}
 
-		if (
-			!options.allowAdditionalProperties &&
-			!stripAdditionalProperties
-		) {
+		if (!options.allowAdditionalProperties && !stripAdditionalProperties) {
 			for (const key of Object.keys(output)) {
 				if (!Object.hasOwn(schema, key)) {
 					errors.push({

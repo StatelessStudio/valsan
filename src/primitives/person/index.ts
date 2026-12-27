@@ -1,1 +1,1 @@
-export { EmailValidator, EmailValidatorOptions } from './email-validator';
+export { EmailValidator, type EmailValidatorOptions } from './email-validator';

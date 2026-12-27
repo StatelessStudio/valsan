@@ -85,14 +85,12 @@ export class DecimalValidator extends ValSan<
 	}
 
 	override rules() {
-		const maxDecMsg = 'Number must have at most ' +
-			this.maxDecimalPlaces + ' decimal places';
-		const exactDecMsg = 'Number must have exactly ' +
-			this.decimalPlaces + ' decimal places';
-		const maxDecHelper = 'Maximum ' +
-			this.maxDecimalPlaces + ' decimal places';
-		const exactDecHelper = 'Exactly ' +
-			this.decimalPlaces + ' decimal places';
+		const maxDecMsg =
+			'Number must have at most ' + this.maxDecimalPlaces + ' decimal places';
+		const exactDecMsg =
+			'Number must have exactly ' + this.decimalPlaces + ' decimal places';
+		const maxDecHelper = 'Maximum ' + this.maxDecimalPlaces + ' decimal places';
+		const exactDecHelper = 'Exactly ' + this.decimalPlaces + ' decimal places';
 
 		return {
 			number: numberRule,
@@ -100,8 +98,7 @@ export class DecimalValidator extends ValSan<
 				code: 'decimal',
 				user: {
 					helperText: 'Decimal number',
-					errorMessage: 'Number must be a decimal ' +
-						'(have decimal places)',
+					errorMessage: 'Number must be a decimal ' + '(have decimal places)',
 				},
 			},
 			maxDecimalPlaces: {
@@ -128,7 +125,9 @@ export class DecimalValidator extends ValSan<
 	}
 
 	private getDecimalPlaces(num: number): number {
-		const [coefficient, exponentString] = num.toString().toLowerCase()
+		const [coefficient, exponentString] = num
+			.toString()
+			.toLowerCase()
 			.split('e');
 		const exponent = Number(exponentString ?? 0);
 		const decimalIndex = coefficient.indexOf('.');

@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { JsonValSan } from '../../../../src/primitives';
 
 describe('JsonValSan', () => {
@@ -100,7 +101,7 @@ describe('JsonValSan', () => {
 
 	it('rejects single quotes in JSON', async () => {
 		const validator = new JsonValSan();
-		const input = '{\'key\': \'value\'}';
+		const input = "{'key': 'value'}";
 		const result = await validator.run(input);
 		expect(result.success).toBe(false);
 		expect(result.errors[0].code).toBe('json');
@@ -117,7 +118,7 @@ describe('JsonValSan', () => {
 	it('rejects number input', async () => {
 		const validator = new JsonValSan();
 		const num: unknown = 123;
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+
 		const result = await validator.run(num as any); // eslint-disable-line
 		expect(result.success).toBe(false);
 		expect(result.errors[0].code).toBe('string');
@@ -126,7 +127,7 @@ describe('JsonValSan', () => {
 	it('rejects object input', async () => {
 		const validator = new JsonValSan();
 		const obj: unknown = { key: 'value' };
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+
 		const result = await validator.run(obj as any); // eslint-disable-line
 		expect(result.success).toBe(false);
 		expect(result.errors[0].code).toBe('string');
@@ -135,7 +136,7 @@ describe('JsonValSan', () => {
 	it('rejects array input', async () => {
 		const validator = new JsonValSan();
 		const arr: unknown = [1, 2, 3];
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+
 		const result = await validator.run(arr as any); // eslint-disable-line
 		expect(result.success).toBe(false);
 		expect(result.errors[0].code).toBe('string');

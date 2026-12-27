@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { UrlValSan } from '../../../../src/primitives/network/url-valsan';
 
 describe('UrlValSan', () => {

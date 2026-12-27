@@ -42,7 +42,8 @@ export interface ComposedValSanOptions extends ValSanOptions {
  */
 export class ComposedValSan<TInput = unknown, TOutput = TInput>
 	extends BaseValSan<TInput, TOutput>
-	implements RunsLikeAValSan<TInput, TOutput> {
+	implements RunsLikeAValSan<TInput, TOutput>
+{
 	protected override title = 'Composed value';
 	protected override description =
 		'A value that satisfies each configured Valsan step in sequence.';
@@ -75,9 +76,7 @@ export class ComposedValSan<TInput = unknown, TOutput = TInput>
 		return [...this.steps];
 	}
 
-	public copy(
-		options: ComposedValSanOptions
-	): ComposedValSan<TInput, TOutput> {
+	public copy(options: ComposedValSanOptions): ComposedValSan<TInput, TOutput> {
 		const constructor = this.constructor as new (
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
 			steps: RunsLikeAValSan<any, any>[],

@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { HexColorValSan } from '../../../../src/primitives';
 
 describe('HexColorValSan', () => {
@@ -240,7 +241,7 @@ describe('HexColorValSan', () => {
 	it('rejects number input', async () => {
 		const validator = new HexColorValSan();
 		const num: unknown = 255;
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+
 		const result = await validator.run(num as any); // eslint-disable-line
 		expect(result.success).toBe(false);
 		expect(result.errors[0].code).toBe('string');
@@ -249,7 +250,7 @@ describe('HexColorValSan', () => {
 	it('rejects object input', async () => {
 		const validator = new HexColorValSan();
 		const obj: unknown = { color: '#FF0000' };
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+
 		const result = await validator.run(obj as any); // eslint-disable-line
 		expect(result.success).toBe(false);
 		expect(result.errors[0].code).toBe('string');
@@ -258,7 +259,7 @@ describe('HexColorValSan', () => {
 	it('rejects array input', async () => {
 		const validator = new HexColorValSan();
 		const arr: unknown = ['#FF0000'];
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+
 		const result = await validator.run(arr as any); // eslint-disable-line
 		expect(result.success).toBe(false);
 		expect(result.errors[0].code).toBe('string');

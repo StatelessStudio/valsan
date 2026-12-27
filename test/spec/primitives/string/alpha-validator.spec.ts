@@ -1,4 +1,4 @@
-import 'jasmine';
+import { describe, expect, it } from 'vitest';
 import { AlphaValidator } from '../../../../src/primitives/string';
 
 describe('AlphaValidator', () => {
@@ -66,9 +66,7 @@ describe('AlphaValidator', () => {
 			if (!result.success) {
 				// null and undefined return 'required'
 				const expectedCode =
-					input === null || input === undefined
-						? 'required'
-						: 'string';
+					input === null || input === undefined ? 'required' : 'string';
 				expect(result.errors[0].code).toBe(expectedCode);
 			}
 		}
@@ -80,8 +78,7 @@ describe('AlphaValidator', () => {
 		});
 
 		it(
-			'should succeed for alphabetic strings with spaces ' +
-				'when allowed',
+			'should succeed for alphabetic strings with spaces ' + 'when allowed',
 			async () => {
 				const validInputs = [
 					'hello world',

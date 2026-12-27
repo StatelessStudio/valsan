@@ -27,9 +27,7 @@ export class PortNumberValSan extends ValSan<number | string, number> {
 		};
 	}
 
-	protected override async normalize(
-		input: string | number
-	): Promise<number> {
+	protected override async normalize(input: string | number): Promise<number> {
 		return typeof input === 'string' || typeof input === 'number'
 			? normalizeNumber(input)
 			: Number.NaN;

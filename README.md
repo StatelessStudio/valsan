@@ -17,6 +17,7 @@ ValSan provides a clean, type-safe way to validate and transform data and input.
 ```bash
 npm install valsan
 ```
+
 ## Quick Start
 
 ### What is a ValSan?
@@ -27,59 +28,58 @@ A ValSan is a Validator + Sanitizer. It checks input data, and returns it in a c
 
 ```typescript
 import {
-    ObjectValSan,
-    LengthValidator,
-    LowercaseSanitizer,
-    TrimSanitizer,
-    EmailValidator,
-    ComposedValSan
+	ObjectValSan,
+	LengthValidator,
+	LowercaseSanitizer,
+	TrimSanitizer,
+	EmailValidator,
+	ComposedValSan,
 } from 'valsan';
 
 const usernameValSan = new ComposedValSan<string, string>([
-    new TrimSanitizer(),
-    new LengthValidator({ minLength: 5, maxLength: 10 }),
-    new LowercaseSanitizer(),
+	new TrimSanitizer(),
+	new LengthValidator({ minLength: 5, maxLength: 10 }),
+	new LowercaseSanitizer(),
 ]);
 
 // Create an object validator
 const validator = new ObjectValSan({
-  schema: {
-    username: usernameValSan,
-    optionalUsername: usernameValSan.copy({ isOptional: true }),
-    email: new EmailValidator(),
-  }
+	schema: {
+		username: usernameValSan,
+		optionalUsername: usernameValSan.copy({ isOptional: true }),
+		email: new EmailValidator(),
+	},
 });
 
 // Validate & sanitize input data
 const result = await validator.run({
-    username: 'alice',
-    email: 'alice@example.com'
+	username: 'alice',
+	email: 'alice@example.com',
 });
 
 if (result.success) {
-    console.log('Sanitized:', result.data);
-}
-else {
-    console.error('Validation errors:', result.errors);
-    // `path` contains property names and array indices as separate segments.
-    // Use `path` to traverse field(s) which failed.
-    // `field` may help for debugging but can be ambiguous with dotted keys.
+	console.log('Sanitized:', result.data);
+} else {
+	console.error('Validation errors:', result.errors);
+	// `path` contains property names and array indices as separate segments.
+	// Use `path` to traverse field(s) which failed.
+	// `field` may help for debugging but can be ambiguous with dotted keys.
 }
 
 // ObjectValSan can also be nested for complex structures:
 const addressSchema = new ObjectValSan({
-  schema: {
-    street: new TrimSanitizer(),
-    city: new TrimSanitizer(),
-  }
+	schema: {
+		street: new TrimSanitizer(),
+		city: new TrimSanitizer(),
+	},
 });
 
 const userValidator = new ObjectValSan({
-  schema: {
-    username: usernameValSan,
-    email: new EmailValidator(),
-    address: addressSchema, // Nested object
-  }
+	schema: {
+		username: usernameValSan,
+		email: new EmailValidator(),
+		address: addressSchema, // Nested object
+	},
 });
 ```
 
@@ -111,6 +111,8 @@ Compose your own validators from built-in primitives:
 - [Options](docs/using-options.md)
 - [Rules](docs/rules.md)
 
-## Contributing & Development
+## Contributing
 
-See [contributing.md](docs/contributing/contributing.md) for information on how to develop or contribute to this project!
+- [Contributing Guide](./CONTRIBUTING.md)
+- [Setup Guide](./docs/contributing/setup.md)
+- [Development Guide](./docs/contributing/development.md)

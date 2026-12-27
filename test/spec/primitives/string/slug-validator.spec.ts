@@ -1,4 +1,4 @@
-import 'jasmine';
+import { describe, expect, it } from 'vitest';
 import { SlugValSan } from '../../../../src/primitives/string';
 
 describe('SlugValSan', () => {
@@ -138,9 +138,7 @@ describe('SlugValSan', () => {
 				expect(result.success).toBe(false);
 				if (!result.success) {
 					const expectedCode =
-						input === null || input === undefined
-							? 'required'
-							: 'string';
+						input === null || input === undefined ? 'required' : 'string';
 					expect(result.errors[0].code).toBe(expectedCode);
 				}
 			}
@@ -196,7 +194,7 @@ describe('SlugValSan', () => {
 		it('rejects inputs that convert to an empty slug', async () => {
 			for (const input of ['', '___', '---', '_-_-_', '!!!', '  ']) {
 				const result = await autoValidator.run(input);
-				expect(result.success).withContext(input).toBe(false);
+				expect(result.success, input).toBe(false);
 				expect(result.errors[0].code).toBe('slug');
 			}
 		});

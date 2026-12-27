@@ -1,4 +1,4 @@
-import 'jasmine';
+import { describe, expect, it, vi } from 'vitest';
 import { ArrayValSan } from '../../../../src/primitives';
 import { TrimSanitizer } from '../../../../src/primitives/string';
 import { IntegerValidator } from '../../../../src/primitives/number';
@@ -53,26 +53,21 @@ describe('ArrayValSan', () => {
 		expect(result.errors[0].path).toEqual([1]);
 	});
 
-	it(
-		'should preserve object property names in nested array error paths',
-		async () => {
-			const arrayValSan = new ArrayValSan({
-				schema: new ObjectValSan({
-					schema: {
-						'profile.name': new IntegerValidator(),
-					},
-				}),
-			});
+	it('preserves object property names in nested array error paths', async () => {
+		const arrayValSan = new ArrayValSan({
+			schema: new ObjectValSan({
+				schema: {
+					'profile.name': new IntegerValidator(),
+				},
+			}),
+		});
 
-			const result = await arrayValSan.run([
-				{ 'profile.name': 'invalid' },
-			]);
+		const result = await arrayValSan.run([{ 'profile.name': 'invalid' }]);
 
-			expect(result.success).toBe(false);
-			expect(result.errors[0].field).toBe('[0].profile.name');
-			expect(result.errors[0].path).toEqual([0, 'profile.name']);
-		}
-	);
+		expect(result.success).toBe(false);
+		expect(result.errors[0].field).toBe('[0].profile.name');
+		expect(result.errors[0].path).toEqual([0, 'profile.name']);
+	});
 
 	it('should reject non-array input', async () => {
 		const arrayValSan = new ArrayValSan({
@@ -117,7 +112,7 @@ describe('ArrayValSan', () => {
 	for (const input of [undefined, null]) {
 		it(`should preserve optional ${input} and skip schema`, async () => {
 			const itemValSan = new IntegerValidator();
-			const runSpy = spyOn(itemValSan, 'run').and.callThrough();
+			const runSpy = vi.spyOn(itemValSan, 'run');
 			const arrayValSan = new ArrayValSan({
 				schema: itemValSan,
 				isOptional: true,
@@ -236,9 +231,7 @@ describe('ArrayValSan', () => {
 
 		expect(result.success).toBe(false);
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
-		expect(result.errors.some((e: any) => e.field?.includes('[1]'))).toBe(
-			true
-		);
+		expect(result.errors.some((e: any) => e.field?.includes('[1]'))).toBe(true);
 	});
 
 	it('should handle multiple validation errors in array', async () => {
@@ -246,11 +239,7 @@ describe('ArrayValSan', () => {
 			schema: new IntegerValidator(),
 		});
 
-		const result = await arrayValSan.run([
-			'invalid1',
-			'invalid2',
-			'invalid3',
-		]);
+		const result = await arrayValSan.run(['invalid1', 'invalid2', 'invalid3']);
 
 		expect(result.success).toBe(false);
 		expect(result.errors.length).toBe(3);
@@ -365,9 +354,7 @@ describe('ArrayValSan', () => {
 
 		expect(result.success).toBe(false);
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
-		expect(result.errors.some((e: any) => e.field?.includes('[1]'))).toBe(
-			true
-		);
+		expect(result.errors.some((e: any) => e.field?.includes('[1]'))).toBe(true);
 	});
 
 	it('should return errors immediately when validation fails', async () => {
@@ -391,13 +378,9 @@ describe('ArrayValSan', () => {
 		expect(result.success).toBe(false);
 		expect(result.errors.length).toBe(2);
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
-		expect(result.errors.some((e: any) => e.field?.includes('[0]'))).toBe(
-			true
-		);
+		expect(result.errors.some((e: any) => e.field?.includes('[0]'))).toBe(true);
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
-		expect(result.errors.some((e: any) => e.field?.includes('[1]'))).toBe(
-			true
-		);
+		expect(result.errors.some((e: any) => e.field?.includes('[1]'))).toBe(true);
 	});
 
 	it('should handle errors from nested validators', async () => {
@@ -425,7 +408,7 @@ describe('ArrayValSan', () => {
 		expect(result.success).toBe(false);
 		expect(result.errors.length).toBeGreaterThan(0);
 		// The error should have a field set to the array index
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+
 		const arrayIndexError = result.errors.find(
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
 			(e: any) => e.field?.includes('[1]')
