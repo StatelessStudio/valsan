@@ -9,6 +9,7 @@ await minLen.run('hi'); // fails
 ```
 
 You can use options to:
+
 - Set validation rules (e.g. min/max)
 - Control normalization (e.g. trim, lowercase)
 - Pass dependencies (e.g. database)
@@ -23,10 +24,10 @@ Built-in Valsans provide a title description, and example through `getTitle()`, 
 import { MacAddressValSan } from 'valsan';
 
 const macAddress = new MacAddressValSan({
-    description: 'The MAC address of the Wi-Fi NIC'
+	description: 'The MAC address of the Wi-Fi NIC',
 });
 
-console.log(macAddress.getTitle());       // "MAC Address"
+console.log(macAddress.getTitle()); // "MAC Address"
 console.log(macAddress.getDescription()); // "The MAC address of the Wi-Fi NIC"
 console.log(macAddress.getExample()); // An example MAC address
 ```
@@ -37,13 +38,12 @@ Custom Valsans can provide intrinsic defaults by overriding the `title`, `descri
 
 ```typescript
 class MyValSan extends ValSan<string, string> {
-    override title = 'My value';
-    override description = 'A value with custom validation.';
-    override example = 'MyValue';
-    // Implement the remaining ValSan methods.
+	override title = 'My value';
+	override description = 'A value with custom validation.';
+	override example = 'MyValue';
+	// Implement the remaining ValSan methods.
 }
 ```
-
 
 ## Optional Values
 
@@ -54,11 +54,11 @@ without validation or sanitization:
 
 ```typescript
 const optional = new MinLengthValidator({
-    minLength: 5,
-    isOptional: true
+	minLength: 5,
+	isOptional: true,
 });
 
-await optional.run(null);      // passes
+await optional.run(null); // passes
 await optional.run(undefined); // passes
 ```
 
@@ -70,11 +70,11 @@ sanitization. It does not allow `undefined` unless `isUndefinable` or
 
 ```typescript
 const nullable = new MinLengthValidator({
-    minLength: 5,
-    isNullable: true
+	minLength: 5,
+	isNullable: true,
 });
 
-await nullable.run(null);      // passes
+await nullable.run(null); // passes
 await nullable.run(undefined); // fails
 ```
 
@@ -86,12 +86,12 @@ validation or sanitization. It does not allow `null` unless `isNullable` or
 
 ```typescript
 const undefinable = new MinLengthValidator({
-    minLength: 5,
-    isUndefinable: true
+	minLength: 5,
+	isUndefinable: true,
 });
 
 await undefinable.run(undefined); // passes
-await undefinable.run(null);      // fails
+await undefinable.run(null); // fails
 ```
 
 When combined with `isOptional`, an explicit `isNullable` or `isUndefinable`
@@ -106,14 +106,12 @@ Example:
 ```typescript
 import { ComposedValSan, MinLengthValidator } from 'valsan';
 
-const minLen = new ComposedValSan([
-    MinLengthValidator({ minLength: 5 })
-]);
+const minLen = new ComposedValSan([MinLengthValidator({ minLength: 5 })]);
 
 // Copy to make optional
 const optionalMinLen = minLen.copy({ isOptional: true });
 
-await minLen.run('hi');              // fails
+await minLen.run('hi'); // fails
 await optionalMinLen.run(undefined); // passes because it's now optional
 ```
 

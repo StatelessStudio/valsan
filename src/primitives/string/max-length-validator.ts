@@ -51,8 +51,7 @@ export class MaxLengthValidator extends ValSan<string, string> {
 				user: {
 					helperText: `Maximum length: ${this.maxLength}`,
 					errorMessage:
-						`Input must be at most ${this.maxLength} ` +
-						'character(s)',
+						`Input must be at most ${this.maxLength} ` + 'character(s)',
 				},
 				context: {
 					maxLength: this.maxLength,

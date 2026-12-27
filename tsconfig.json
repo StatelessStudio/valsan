@@ -23,13 +23,6 @@
 		},
 		"declaration": true
 	},
-	"include": [
-		"examples",
-		"scripts",
-		"src",
-		"test",
-		"vite.config.ts",
-		"vitest.config.ts"
-	],
+	"include": ["examples", "src", "test", "vite.config.ts", "vitest.config.ts"],
 	"exclude": ["node_modules", "dist"]
 }

@@ -8,34 +8,34 @@ A ValSan is a class-based validator and sanitizer that processes input through t
 import { ValSan, ValidationResult } from 'valsan';
 
 class MyValSan extends ValSan<string, string> {
-    override example = 'look_no_spaces';
+	override example = 'look_no_spaces';
 
-    override rules() {
-        return {
-            word_has_spaces: {
-                code: 'word_has_spaces',
-                user: {
-                    helperText: 'No spaces',
-                    errorMessage: 'No spaces allowed',
-                },
-            },
-        };
-    }
+	override rules() {
+		return {
+			word_has_spaces: {
+				code: 'word_has_spaces',
+				user: {
+					helperText: 'No spaces',
+					errorMessage: 'No spaces allowed',
+				},
+			},
+		};
+	}
 
-    async normalize(input: string) {
-        return input?.trim().toLowerCase();
-    }
+	async normalize(input: string) {
+		return input?.trim().toLowerCase();
+	}
 
-    async validate(input: string) {
-        if (input.includes(' ')) {
-            return this.fail([this.rules().word_has_spaces]);
-        }
-        return this.pass();
-    }
+	async validate(input: string) {
+		if (input.includes(' ')) {
+			return this.fail([this.rules().word_has_spaces]);
+		}
+		return this.pass();
+	}
 
-    async sanitize(input: string) {
-        return input;
-    }
+	async sanitize(input: string) {
+		return input;
+	}
 }
 ```
 

@@ -57,14 +57,12 @@ export class RangeValidator extends ValSan<
 				user: {
 					helperText: `Value from ${this.min} through ${this.max}.`,
 					errorMessage:
-						`Number must be between ${this.min} ` +
-						`and ${this.max}`,
+						`Number must be between ${this.min} ` + `and ${this.max}`,
 				},
 				dev: {
 					helperText: `Number from ${this.min} through ${this.max}.`,
 					errorMessage:
-						`Number must be between ${this.min} and ` +
-						`${this.max}`,
+						`Number must be between ${this.min} and ` + `${this.max}`,
 				},
 				context: { min: this.min, max: this.max },
 			},

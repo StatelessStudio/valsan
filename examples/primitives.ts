@@ -199,12 +199,7 @@ async function runPrimitivesExamples(): Promise<void> {
 	const ageValid = await age.run('  25  ');
 	const ageInvalid = await age.run('150');
 	console.log('  Input: "  25  "');
-	console.log(
-		'  Output:',
-		ageValid.data,
-		'(type:',
-		typeof ageValid.data + ')'
-	);
+	console.log('  Output:', ageValid.data, '(type:', typeof ageValid.data + ')');
 	console.log('  Success:', ageValid.success);
 	console.log('\n  Input: "150" (out of range)');
 	console.log('  Success:', ageInvalid.success);

@@ -51,8 +51,7 @@ export class AlphaValidator extends ValSan<string, string> {
 		const errorMsg = this.allowSpaces
 			? 'Value contains non-alphabetic characters ' +
 				'(only letters and spaces allowed)'
-			: 'Value contains non-alphabetic characters ' +
-				'(only letters allowed)';
+			: 'Value contains non-alphabetic characters ' + '(only letters allowed)';
 
 		return {
 			string: stringRule,

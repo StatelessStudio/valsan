@@ -4,7 +4,6 @@ import { isString } from '../string/is-string';
 import { stringRule } from '../string/string-rules';
 
 const ipv4Regex =
-	// eslint-disable-next-line max-len
 	/^(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)){3}$/;
 
 function isIpv6(input: string): boolean {
@@ -13,8 +12,7 @@ function isIpv6(input: string): boolean {
 
 	if (
 		hasCompression &&
-		(input.indexOf('::', compressionIndex + 2) !== -1 ||
-			input.includes(':::'))
+		(input.indexOf('::', compressionIndex + 2) !== -1 || input.includes(':::'))
 	) {
 		return false;
 	}

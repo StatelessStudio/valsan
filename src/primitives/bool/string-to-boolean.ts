@@ -51,10 +51,7 @@ export interface StringToBooleanValSanOptions extends ValSanOptions {
  * // result.errors[0].code === 'boolean'
  * ```
  */
-export class StringToBooleanValSan extends ValSan<
-	string | boolean,
-	boolean
-> {
+export class StringToBooleanValSan extends ValSan<string | boolean, boolean> {
 	override type: ValSanTypes = 'boolean';
 	override title = 'Boolean string';
 	override description =
@@ -75,8 +72,7 @@ export class StringToBooleanValSan extends ValSan<
 					errorMessage: 'Input must be true or false',
 				},
 				dev: {
-					helperText:
-						'Boolean string (true/false, 1/0, yes/no, on/off)',
+					helperText: 'Boolean string (true/false, 1/0, yes/no, on/off)',
 					errorMessage: 'Input must be a valid boolean string',
 				},
 				context: {
@@ -89,17 +85,15 @@ export class StringToBooleanValSan extends ValSan<
 
 	constructor(options: StringToBooleanValSanOptions = {}) {
 		super(options);
-		this.trueValues = (
-			options.trueValues ?? ['true', '1', 'yes', 'on']
-		).map((v) => v.toLowerCase());
-		this.falseValues = (
-			options.falseValues ?? ['false', '0', 'no', 'off']
-		).map((v) => v.toLowerCase());
+		this.trueValues = (options.trueValues ?? ['true', '1', 'yes', 'on']).map(
+			(v) => v.toLowerCase()
+		);
+		this.falseValues = (options.falseValues ?? ['false', '0', 'no', 'off']).map(
+			(v) => v.toLowerCase()
+		);
 	}
 
-	override async normalize(
-		input: string | boolean
-	): Promise<string | boolean> {
+	override async normalize(input: string | boolean): Promise<string | boolean> {
 		return typeof input === 'string' ? input.toLowerCase() : input;
 	}
 
@@ -112,10 +106,7 @@ export class StringToBooleanValSan extends ValSan<
 			return this.fail([this.rules().string]);
 		}
 
-		if (
-			!this.trueValues.includes(input) &&
-			!this.falseValues.includes(input)
-		) {
+		if (!this.trueValues.includes(input) && !this.falseValues.includes(input)) {
 			return this.fail([this.rules().booleanString]);
 		}
 
@@ -123,8 +114,6 @@ export class StringToBooleanValSan extends ValSan<
 	}
 
 	async sanitize(input: string | boolean): Promise<boolean> {
-		return typeof input === 'boolean'
-			? input
-			: this.trueValues.includes(input);
+		return typeof input === 'boolean' ? input : this.trueValues.includes(input);
 	}
 }

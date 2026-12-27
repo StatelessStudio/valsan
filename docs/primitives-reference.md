@@ -61,19 +61,19 @@ Validates and sanitizes arrays, applying a schema validator to each element.
 import { ArrayValSan } from 'valsan'; // from 'valsan/array'
 
 const emailListValidator = new ArrayValSan({
-  schema: new EmailValidator()
+	schema: new EmailValidator(),
 });
 const result = await emailListValidator.run([
-  'user1@example.com',
-  'user2@example.com'
+	'user1@example.com',
+	'user2@example.com',
 ]);
 // result.success === true
 // result.data === ['user1@example.com', 'user2@example.com']
 
 // Validation error in array element
 const fail = await emailListValidator.run([
-  'valid@example.com',
-  'invalid-email'
+	'valid@example.com',
+	'invalid-email',
 ]);
 // fail.success === false
 // fail.errors[0].field === '[1]' (array index)
@@ -81,8 +81,8 @@ const fail = await emailListValidator.run([
 
 // Optional array
 const optional = new ArrayValSan({
-  schema: new IntegerValidator(),
-  isOptional: true
+	schema: new IntegerValidator(),
+	isOptional: true,
 });
 const result2 = await optional.run(undefined);
 // result2.success === true
@@ -90,13 +90,13 @@ const result2 = await optional.run(undefined);
 
 // Array of objects with nested validation
 const addressValidator = new ArrayValSan({
-  schema: new ObjectValSan({
-    schema: {
-      street: new TrimSanitizer(),
-      city: new TrimSanitizer(),
-      zipCode: new PatternValidator({ pattern: /^\d{5}$/ })
-    }
-  })
+	schema: new ObjectValSan({
+		schema: {
+			street: new TrimSanitizer(),
+			city: new TrimSanitizer(),
+			zipCode: new PatternValidator({ pattern: /^\d{5}$/ }),
+		},
+	}),
 });
 ```
 
@@ -119,8 +119,8 @@ const result = await validator.run('yes');
 
 // Custom values
 const custom = new StringToBooleanValSan({
-  trueValues: ['y', 'yes'],
-  falseValues: ['n', 'no']
+	trueValues: ['y', 'yes'],
+	falseValues: ['n', 'no'],
 });
 ```
 
@@ -184,7 +184,6 @@ const fail2 = await validator.run('#GG0000');
 const fail3 = await validator.run('#FF000');
 // fail3.success === false
 // fail3.errors[0].code === 'hex_color'
-
 ```
 
 ## DateTime Primitives
@@ -202,7 +201,6 @@ const validator = new StringToDateValSan();
 const result = await validator.run('2024-01-15');
 // result.success === true
 // result.data instanceof Date === true
-
 ```
 
 ### Iso8601TimestampValSan
@@ -218,7 +216,6 @@ const validator = new Iso8601TimestampValSan();
 const result = await validator.run('2024-01-15T12:34:56Z');
 // result.success === true
 // result.data instanceof Date === true
-
 ```
 
 ## Encoding Primitives
@@ -239,7 +236,6 @@ const result = await validator.run('550e8400-e29b-41d4-a716-446655440000');
 const fail = await validator.run('550e8400e29b41d4a716446655440000');
 // fail.success === false
 // fail.errors[0].code === 'uuid'
-
 ```
 
 ### SemverValSan
@@ -285,7 +281,6 @@ const trimResult = await validator.run('  1.0.0  ');
 const fail = await validator.run('01.0.0');
 // fail.success === false
 // fail.errors[0].code === 'semver'
-
 ```
 
 ## JSON Primitives
@@ -345,7 +340,6 @@ const trimResult = await validator.run('  {"key": "value"}  ');
 const fail = await validator.run('{"key": "value"');
 // fail.success === false
 // fail.errors[0].code === 'json'
-
 ```
 
 ## Object Primitives
@@ -360,26 +354,26 @@ import { ObjectValSan } from 'valsan'; // from 'valsan/object'
 
 // Basic object validation
 const userValidator = new ObjectValSan({
-  schema: {
-    name: new TrimSanitizer(),
-    email: new EmailValidator(),
-    age: new IntegerValidator()
-  }
+	schema: {
+		name: new TrimSanitizer(),
+		email: new EmailValidator(),
+		age: new IntegerValidator(),
+	},
 });
 
 const result = await userValidator.run({
-  name: '  John Doe  ',
-  email: 'john@example.com',
-  age: 30
+	name: '  John Doe  ',
+	email: 'john@example.com',
+	age: 30,
 });
 // result.success === true
 // result.data === { name: 'John Doe', email: 'john@example.com', age: 30 }
 
 // Validation error in object property
 const fail = await userValidator.run({
-  name: 'Jane',
-  email: 'invalid-email',
-  age: 25
+	name: 'Jane',
+	email: 'invalid-email',
+	age: 25,
 });
 // fail.success === false
 // fail.errors[0].field === 'email'
@@ -387,45 +381,45 @@ const fail = await userValidator.run({
 
 // Nested objects
 const addressValidator = new ObjectValSan({
-  schema: {
-    street: new TrimSanitizer(),
-    city: new TrimSanitizer(),
-    zipCode: new PatternValidator({ pattern: /^\d{5}$/ })
-  }
+	schema: {
+		street: new TrimSanitizer(),
+		city: new TrimSanitizer(),
+		zipCode: new PatternValidator({ pattern: /^\d{5}$/ }),
+	},
 });
 
 const userWithAddressValidator = new ObjectValSan({
-  schema: {
-    name: new TrimSanitizer(),
-    email: new EmailValidator(),
-    address: addressValidator
-  }
+	schema: {
+		name: new TrimSanitizer(),
+		email: new EmailValidator(),
+		address: addressValidator,
+	},
 });
 
 const result2 = await userWithAddressValidator.run({
-  name: '  John  ',
-  email: 'john@example.com',
-  address: {
-    street: '  123 Main St  ',
-    city: '  Springfield  ',
-    zipCode: '12345'
-  }
+	name: '  John  ',
+	email: 'john@example.com',
+	address: {
+		street: '  123 Main St  ',
+		city: '  Springfield  ',
+		zipCode: '12345',
+	},
 });
 // result2.success === true
 // result2.data.address.street === '123 Main St'
 
 // Allow additional properties
 const permissiveValidator = new ObjectValSan({
-  schema: {
-    name: new TrimSanitizer()
-  },
-  allowAdditionalProperties: true
+	schema: {
+		name: new TrimSanitizer(),
+	},
+	allowAdditionalProperties: true,
 });
 
 const result3 = await permissiveValidator.run({
-  name: 'John',
-  metadata: { key: 'value' },
-  count: 42
+	name: 'John',
+	metadata: { key: 'value' },
+	count: 42,
 });
 // result3.success === true
 // result3.data.metadata === { key: 'value' }
@@ -433,24 +427,24 @@ const result3 = await permissiveValidator.run({
 
 // Strip additional properties instead of rejecting or preserving them
 const strippingValidator = new ObjectValSan({
-  schema: {
-    name: new TrimSanitizer()
-  },
-  stripAdditionalProperties: true
+	schema: {
+		name: new TrimSanitizer(),
+	},
+	stripAdditionalProperties: true,
 });
 const result4 = await strippingValidator.run({
-  name: 'John',
-  metadata: { key: 'value' }
+	name: 'John',
+	metadata: { key: 'value' },
 });
 // result4.success === true
 // result4.data === { name: 'John' }
 
 // Optional object
 const optional = new ObjectValSan({
-  schema: {
-    name: new TrimSanitizer()
-  },
-  isOptional: true
+	schema: {
+		name: new TrimSanitizer(),
+	},
+	isOptional: true,
 });
 
 const result4 = await optional.run(undefined);
@@ -507,7 +501,9 @@ const fail = await validator.run('abc-123');
 // fail.errors[0].code === 'STRING_NOT_ALPHANUMERIC'
 
 // Custom error message
-const custom = new AlphanumericValidator({ errorMessage: 'Only letters and numbers allowed!' });
+const custom = new AlphanumericValidator({
+	errorMessage: 'Only letters and numbers allowed!',
+});
 const fail2 = await custom.run('abc-123');
 // fail2.success === false
 // fail2.errors[0].message === 'Only letters and numbers allowed!'
@@ -564,7 +560,6 @@ const validator = new TrimSanitizer();
 const result = await validator.run('  hello  ');
 // result.success === true
 // result.data === 'hello'
-
 ```
 
 ### LowercaseSanitizer
@@ -578,7 +573,6 @@ const validator = new LowercaseSanitizer();
 const result = await validator.run('HELLO');
 // result.success === true
 // result.data === 'hello'
-
 ```
 
 ### UppercaseSanitizer
@@ -592,7 +586,6 @@ const validator = new UppercaseSanitizer();
 const result = await validator.run('hello');
 // result.success === true
 // result.data === 'HELLO'
-
 ```
 
 ### MinLengthValidator
@@ -652,8 +645,8 @@ Validates that a string matches a regular expression pattern.
 import { PatternValidator } from 'valsan';
 
 const validator = new PatternValidator({
-  pattern: /^\d{3}-\d{4}$/,
-  errorMessage: 'Must be in format: XXX-XXXX'
+	pattern: /^\d{3}-\d{4}$/,
+	errorMessage: 'Must be in format: XXX-XXXX',
 });
 const result = await validator.run('123-4567');
 // result.success === true
@@ -685,7 +678,6 @@ const validator = new StringToNumberValSan();
 const result = await validator.run('42');
 // result.success === true
 // result.data === 42 (number type)
-
 ```
 
 ### DecimalValidator
@@ -765,7 +757,6 @@ import { RangeValidator } from 'valsan';
 const validator = new RangeValidator({ min: 0, max: 100 });
 const result = await validator.run(50);
 // result.success === true
-
 ```
 
 ### IntegerValidator
@@ -794,7 +785,6 @@ import { IpAddressValSan } from 'valsan'; // from 'valsan/network'
 const validator = new IpAddressValSan();
 const result = await validator.run('192.168.1.1');
 // result.success === true
-
 ```
 
 ### MacAddressValSan
@@ -808,7 +798,6 @@ import { MacAddressValSan } from 'valsan'; // from 'valsan/network'
 const validator = new MacAddressValSan();
 const result = await validator.run('00:1A:2B:3C:4D:5E');
 // result.success === true
-
 ```
 
 ### PortNumberValSan
@@ -824,7 +813,6 @@ import { PortNumberValSan } from 'valsan'; // from 'valsan/network'
 const validator = new PortNumberValSan();
 const result = await validator.run(8080);
 // result.success === true
-
 ```
 
 ### UrlValSan
@@ -837,7 +825,6 @@ import { UrlValSan } from 'valsan'; // from 'valsan/network'
 const validator = new UrlValSan();
 const result = await validator.run('https://example.com');
 // result.success === true
-
 ```
 
 ### FqdnValSan
@@ -852,7 +839,6 @@ import { FqdnValSan } from 'valsan'; // from 'valsan/network'
 const validator = new FqdnValSan();
 const result = await validator.run('example.com');
 // result.success === true
-
 ```
 
 ## Person Primitives
@@ -872,7 +858,6 @@ import { EmailValidator } from 'valsan'; // from 'valsan/person'
 const validator = new EmailValidator();
 const result = await validator.run('test@example.com');
 // result.success === true
-
 ```
 
 ## Auth Primitives
@@ -903,10 +888,11 @@ Validates that a value is one of a set of allowed values.
 ```typescript
 import { EnumValidator } from 'valsan'; // from 'valsan/utility'
 
-const validator = new EnumValidator({ allowedValues: ['red', 'green', 'blue'] });
+const validator = new EnumValidator({
+	allowedValues: ['red', 'green', 'blue'],
+});
 const result = await validator.run('red');
 // result.success === true
-
 ```
 
 ## Error Codes
@@ -982,5 +968,6 @@ All primitives use consistent, descriptive error codes:
 ## More Examples
 
 See the [examples directory](../examples/) for more comprehensive usage examples:
+
 - `examples/index.ts` - Basic composed validator examples
 - `examples/primitives.ts` - Showcase of all primitive validators

@@ -5,7 +5,7 @@ import { stringRule } from '../string/string-rules';
 
 // Hex color regex supporting 3, 4, 6, and 8 digit formats
 // Formats: #RGB, #RGBA, #RRGGBB, #RRGGBBAA
-// eslint-disable-next-line max-len
+
 const hexColorRegex =
 	/^#(?:[0-9A-Fa-f]{3}(?:[0-9A-Fa-f])?|[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?)$/;
 

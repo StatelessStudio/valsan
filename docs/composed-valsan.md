@@ -1,29 +1,27 @@
-
 # Composed ValSans
 
 Compose validators by chaining steps:
 
 ```typescript
 import {
-        ComposedValSan,
-        TrimSanitizer,
-        LowercaseSanitizer,
-        LengthValidator,
-        AlphaNumericValidator,
+	ComposedValSan,
+	TrimSanitizer,
+	LowercaseSanitizer,
+	LengthValidator,
+	AlphaNumericValidator,
 } from 'valsan';
 
 class UsernameValSan extends ComposedValSan<string, string> {
-    constructor() {
-        super([
-            new TrimSanitizer(),
-            new LowercaseSanitizer(),
-            new LengthValidator({ minLength: 3, maxLength: 60 }),
-            new AlphaNumericValidator()
-        ]);
-    }
+	constructor() {
+		super([
+			new TrimSanitizer(),
+			new LowercaseSanitizer(),
+			new LengthValidator({ minLength: 3, maxLength: 60 }),
+			new AlphaNumericValidator(),
+		]);
+	}
 }
 ```
-
 
 ## Best Practices
 
@@ -34,7 +32,6 @@ class UsernameValSan extends ComposedValSan<string, string> {
 5. **Test components individually**: Unit test each step before composing
 6. **Use options for flexibility**: Pass options to steps for configurability
 
-
 ## Basic Options
 
 ### Passing Options to Child Steps
@@ -43,22 +40,25 @@ You can pass options from the composed validator down to individual child steps.
 
 ```typescript
 interface EmailAddressOptions extends ComposedValSanOptions {
-    maxLength?: number;
-    minLength?: number;
+	maxLength?: number;
+	minLength?: number;
 }
 
 class EmailAddressValSan extends ComposedValSan<string, string> {
-    constructor(options: EmailAddressOptions = {}) {
-        super([
-            new TrimSanitizer(),
-            new LengthValidator({
-                minLength: options.minLength ?? 3,
-                maxLength: options.maxLength ?? 255
-            }),
-            new LowercaseSanitizer(),
-            new EmailValidator(),
-        ], options);
-    }
+	constructor(options: EmailAddressOptions = {}) {
+		super(
+			[
+				new TrimSanitizer(),
+				new LengthValidator({
+					minLength: options.minLength ?? 3,
+					maxLength: options.maxLength ?? 255,
+				}),
+				new LowercaseSanitizer(),
+				new EmailValidator(),
+			],
+			options
+		);
+	}
 }
 
 // Usage examples
@@ -66,7 +66,7 @@ const standard = new EmailAddressValSan({ maxLength: 254 });
 const strict = new EmailAddressValSan({ minLength: 8, maxLength: 50 });
 
 await standard.run('user@example.com'); // ✅ passes
-await strict.run('a@b.c');              // ❌ fails minLength
+await strict.run('a@b.c'); // ❌ fails minLength
 ```
 
 ## Rules and Validation Descriptions
@@ -75,18 +75,18 @@ await strict.run('a@b.c');              // ❌ fails minLength
 
 ```typescript
 class EmailAddressValSan extends ComposedValSan<string, string> {
-    override rules() {
-        return {
-            email: {
-                code: 'email',
-                user: {
-                    helperText: 'A valid email address',
-                    errorMessage: 'Input must be a valid email address'
-                }
-            }
-        };
-    }
+	override rules() {
+		return {
+			email: {
+				code: 'email',
+				user: {
+					helperText: 'A valid email address',
+					errorMessage: 'Input must be a valid email address',
+				},
+			},
+		};
+	}
 
-    // Define the composition in the constructor.
+	// Define the composition in the constructor.
 }
 ```

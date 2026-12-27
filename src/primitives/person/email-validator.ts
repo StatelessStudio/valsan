@@ -65,8 +65,7 @@ export class EmailValidator extends ValSan<string, string> {
 				code: 'email_domain',
 				user: {
 					helperText:
-						'Domain must be: ' +
-						(this.allowedDomains?.join(', ') ?? ''),
+						'Domain must be: ' + (this.allowedDomains?.join(', ') ?? ''),
 					errorMessage: 'Email domain not allowed',
 				},
 				context: {
@@ -79,9 +78,7 @@ export class EmailValidator extends ValSan<string, string> {
 	constructor(options: EmailValidatorOptions = {}) {
 		super(options);
 		this.allowPlusAddress = options.allowPlusAddress !== false;
-		this.allowedDomains = options.allowedDomains?.map((d) =>
-			d.toLowerCase()
-		);
+		this.allowedDomains = options.allowedDomains?.map((d) => d.toLowerCase());
 	}
 
 	async validate(input: string): Promise<ValidationResult> {

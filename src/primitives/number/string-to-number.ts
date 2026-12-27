@@ -35,9 +35,7 @@ export class StringToNumberValSan extends ValSan<string | number, number> {
 		};
 	}
 
-	protected override async normalize(
-		input: string | number
-	): Promise<number> {
+	protected override async normalize(input: string | number): Promise<number> {
 		return normalizeNumber(input);
 	}
 

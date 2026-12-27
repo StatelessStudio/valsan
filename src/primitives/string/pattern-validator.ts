@@ -40,8 +40,7 @@ export interface PatternValidatorOptions extends ValSanOptions {
 export class PatternValidator extends ValSan<string, string> {
 	override type: ValSanTypes = 'string';
 	override title = 'Pattern-matched string';
-	override description =
-		'A string matching the configured regular expression.';
+	override description = 'A string matching the configured regular expression.';
 	private readonly pattern: RegExp;
 	private readonly errorMessage?: string;
 
@@ -58,13 +57,11 @@ export class PatternValidator extends ValSan<string, string> {
 				code: 'pattern',
 				user: {
 					helperText: 'Pattern',
-					errorMessage:
-						this.errorMessage ?? 'Input format is incorrect',
+					errorMessage: this.errorMessage ?? 'Input format is incorrect',
 				},
 				dev: {
 					helperText: 'Pattern: ' + this.pattern.toString(),
-					errorMessage:
-						this.errorMessage ?? 'Input format is incorrect',
+					errorMessage: this.errorMessage ?? 'Input format is incorrect',
 				},
 				context: {
 					pattern: this.pattern.toString(),

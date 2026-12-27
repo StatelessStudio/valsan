@@ -19,8 +19,7 @@ import { stringRule } from './string-rules';
 export class TrimSanitizer extends ValSan<string, string> {
 	override type: ValSanTypes = 'string';
 	override title = 'Trimmed string';
-	override description =
-		'A string without leading or trailing whitespace.';
+	override description = 'A string without leading or trailing whitespace.';
 
 	public override rules() {
 		return {
@@ -28,9 +27,7 @@ export class TrimSanitizer extends ValSan<string, string> {
 		};
 	}
 
-	protected override async validate(
-		input: string
-	): Promise<ValidationResult> {
+	protected override async validate(input: string): Promise<ValidationResult> {
 		if (!isString(input)) {
 			return this.fail([this.rules().string]);
 		}

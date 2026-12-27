@@ -9,7 +9,7 @@ export class BaseValSan<TInput = unknown, TOutput = TInput> {
 	protected example = '';
 	public format?: string;
 
-	public options: ValSanOptions;
+	public options: ValSanOptions = {};
 
 	public getTitle(): string {
 		return this.options?.title ?? this.title ?? this.constructor.name;
@@ -26,14 +26,9 @@ export class BaseValSan<TInput = unknown, TOutput = TInput> {
 	protected buildValidationDescription(
 		supplementalDescriptions: readonly (string | undefined)[]
 	): string | undefined {
-		const descriptions = [
-			this.getDescription(),
-			...supplementalDescriptions,
-		]
+		const descriptions = [this.getDescription(), ...supplementalDescriptions]
 			.map((description) => description?.trim())
-			.filter(
-				(description): description is string => Boolean(description)
-			);
+			.filter((description): description is string => Boolean(description));
 		const uniqueDescriptions = [...new Set(descriptions)];
 
 		return uniqueDescriptions.length > 0
@@ -42,9 +37,7 @@ export class BaseValSan<TInput = unknown, TOutput = TInput> {
 	}
 
 	protected collectRuleHelperTexts(rules: RuleSet): string[] {
-		const ignoreRuleKeys = new Set([
-			'string'
-		]);
+		const ignoreRuleKeys = new Set(['string']);
 
 		return Object.entries(rules).flatMap(([key, rule]) => {
 			if (ignoreRuleKeys.has(key)) {
