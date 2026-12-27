@@ -1,9 +1,9 @@
 {
 	"name": "valsan",
-	"version": "0.1.0",
-	"description": "",
-	"author": "{{ remrg:var organization }}",
-	"license": "{{ remrg:var license }}",
+	"version": "3.0.0",
+	"description": "Validation and sanitization library for TypeScript",
+	"author": "Stateless Studio",
+	"license": "MIT",
 	"type": "module",
 	"scripts": {
 		"build": "vite build",
@@ -41,7 +41,21 @@
 		"vite-plugin-dts": "^4.5.4",
 		"vitest": "^4.1.2"
 	},
-	"keywords": [],
+	"homepage": "https://github.com/StatelessStudio/valsan",
+	"keywords": [
+		"validation",
+		"sanitization",
+		"typescript",
+		"validator",
+		"sanitizer",
+		"library",
+		"data-validation",
+		"data-sanitization",
+		"input-validation",
+		"input-sanitization",
+		"form-validation",
+		"form-sanitization"
+	],
 	"main": "./dist/src/index.cjs",
 	"module": "./dist/src/index.mjs",
 	"types": "./dist/src/index.d.ts",
