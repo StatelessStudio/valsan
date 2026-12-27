@@ -35,13 +35,16 @@
 		"globals": "^17.6.0",
 		"prettier": "^3.8.1",
 		"prettier-plugin-brace-style": "^0.10.1",
+		"tsc-alias": "^1.9.2",
 		"terser": "^5.46.1",
 		"typescript": "^5.9.3",
 		"vite": "^8.0.9",
 		"vite-plugin-dts": "^4.5.4",
 		"vitest": "^4.1.2"
 	},
-	"homepage": "https://github.com/StatelessStudio/valsan",
+	"repository": {
+		"url": "https://github.com/StatelessStudio/valsan"
+	},
 	"keywords": [
 		"validation",
 		"sanitization",
