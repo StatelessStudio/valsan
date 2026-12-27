@@ -1,6 +1,6 @@
 {
 	"name": "valsan",
-	"version": "3.0.0",
+	"version": "4.0.0",
 	"description": "Validation and sanitization library for TypeScript",
 	"author": "Stateless Studio",
 	"license": "MIT",
