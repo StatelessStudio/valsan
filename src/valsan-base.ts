@@ -6,7 +6,7 @@ export class BaseValSan<TInput = unknown, TOutput = TInput> {
 	public type: ValSanTypes = 'unknown';
 	protected title: string | undefined = undefined;
 	protected description: string | undefined = undefined;
-	protected example = '';
+	protected example: unknown = undefined;
 	public format?: string;
 
 	public options: ValSanOptions = {};
@@ -19,8 +19,12 @@ export class BaseValSan<TInput = unknown, TOutput = TInput> {
 		return this.options?.description ?? this.description ?? undefined;
 	}
 
-	public getExample(): string | undefined {
-		return this.options?.example ?? this.example ?? undefined;
+	public getExample(): unknown {
+		if (this.options?.example !== undefined) {
+			return this.options.example;
+		}
+
+		return this.example;
 	}
 
 	protected buildValidationDescription(

@@ -139,7 +139,7 @@ describe('ValSan metadata', () => {
 			expect(valSan.getExample()).toBe(example);
 		}
 
-		expect(new ComposedValSan([schema]).getExample()).toBe('');
+		expect(new ComposedValSan([schema]).getExample()).toBeUndefined();
 	});
 
 	it('exposes option overrides for custom example fields', () => {
@@ -155,6 +155,34 @@ describe('ValSan metadata', () => {
 		expect(new CustomExampleValSan({ example: 'option' }).getExample()).toBe(
 			'option'
 		);
+	});
+
+	it('supports examples of any type (string, number, boolean, object, array)', () => {
+		// String example
+		const stringExample = new TestValSan({ example: 'hello' });
+		expect(stringExample.getExample()).toBe('hello');
+
+		// Number example
+		const numberExample = new TestValSan({ example: 42 });
+		expect(numberExample.getExample()).toBe(42);
+
+		// Boolean example
+		const boolExample = new TestValSan({ example: true });
+		expect(boolExample.getExample()).toBe(true);
+
+		// Object example
+		const objExample = new TestValSan({ example: { id: 1, name: 'test' } });
+		expect(objExample.getExample()).toEqual({ id: 1, name: 'test' });
+
+		// Array example
+		const arrayExample = new TestValSan({
+			example: ['a', 'b', 'c'],
+		});
+		expect(arrayExample.getExample()).toEqual(['a', 'b', 'c']);
+
+		// Null example
+		const nullExample = new TestValSan({ example: null });
+		expect(nullExample.getExample()).toBe(null);
 	});
 
 	it('combines explicit descriptions with rule helper text', () => {
