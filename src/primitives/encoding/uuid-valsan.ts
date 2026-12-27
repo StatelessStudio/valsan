@@ -26,7 +26,7 @@ export class UuidValSan extends ValSan<string, string> {
 				},
 				dev: {
 					helperText: 'UUID (Universally Unique Identifier)',
-					errorMessage: 'Input must be a valid UUID format (v1, v3, v4, or v5)',
+					errorMessage: 'Input must be valid UUID format (v1, v3, v4, or v5)',
 				},
 			},
 		};

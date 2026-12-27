@@ -148,7 +148,7 @@ describe('StringToDateValSan', () => {
 		}
 	});
 
-	it('accepts leap days and offset timestamps without changing the date', async () => {
+	it('accepts leap days and offset timestamps', async () => {
 		const validator = new StringToDateValSan();
 		for (const input of [
 			'2000-02-29',

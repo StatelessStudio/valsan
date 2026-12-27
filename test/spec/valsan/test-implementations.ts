@@ -425,7 +425,7 @@ export class ConfigurableEmailValSan extends ComposedValSan<string, string> {
 					errors: [
 						{
 							code: 'INVALID_DOMAIN',
-							message: 'Email must be from domain ' + `${opts.customDomain}`,
+							message: 'Email must be from domain ' + opts.customDomain,
 							context: { expectedDomain: opts.customDomain },
 						},
 					],

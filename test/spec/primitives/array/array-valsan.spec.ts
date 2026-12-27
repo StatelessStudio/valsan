@@ -53,7 +53,7 @@ describe('ArrayValSan', () => {
 		expect(result.errors[0].path).toEqual([1]);
 	});
 
-	it('should preserve object property names in nested array error paths', async () => {
+	it('preserves object property names in nested array error paths', async () => {
 		const arrayValSan = new ArrayValSan({
 			schema: new ObjectValSan({
 				schema: {

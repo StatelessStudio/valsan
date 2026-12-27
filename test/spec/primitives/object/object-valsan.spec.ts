@@ -325,7 +325,7 @@ describe('ObjectValSan', () => {
 		expect(result.errors[0].field).toBe('age');
 	});
 
-	it('should distinguish property names that contain dots in error paths', async () => {
+	it('supports property names that contain dots in error paths', async () => {
 		const valsan = new ObjectValSan({
 			schema: {
 				'user.email': new IntegerValidator(),
