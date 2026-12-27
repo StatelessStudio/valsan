@@ -1,4 +1,5 @@
-// eslint-disable-next-line max-len
+import { describe, expect, it } from 'vitest';
+
 import { normalizeNumber } from '../../../../src/primitives/number/normalize-number';
 import {
 	DecimalValidator,
@@ -30,21 +31,36 @@ describe('Numeric normalization guarantees', () => {
 			['5e-324', Number.MIN_VALUE],
 		];
 		for (const [input, expected] of cases) {
-			expect(normalizeNumber(input)).withContext(input).toBe(expected);
+			expect(normalizeNumber(input), input).toBe(expected);
 		}
 	});
 
 	it('rejects non-finite, blank, and rounded inputs', () => {
 		for (const input of [
-			Infinity, -Infinity, NaN, '', ' ', 'Infinity', '-Infinity',
-			'1e309', '1e-400', '9007199254740993',
-			'1.00000000000000001', '0x20000000000001',
-			'1000000000000000100', '1e23',
-			'not a number', 9007199254740993n, 10n ** 400n,
-			true, [], {}, Symbol('number'),
+			Infinity,
+			-Infinity,
+			NaN,
+			'',
+			' ',
+			'Infinity',
+			'-Infinity',
+			'1e309',
+			'1e-400',
+			'9007199254740993',
+			'1.00000000000000001',
+			'0x20000000000001',
+			'1000000000000000100',
+			'1e23',
+			'not a number',
+			9007199254740993n,
+			10n ** 400n,
+			true,
+			[],
+			{},
+			Symbol('number'),
 		]) {
 			const result = normalizeNumber(input);
-			expect(result).withContext(String(input)).toBeNaN();
+			expect(result, String(input)).toBeNaN();
 		}
 	});
 
@@ -54,24 +70,25 @@ describe('Numeric normalization guarantees', () => {
 		expect(normalizeNumber(9007199254740992n)).toBe(9007199254740992);
 	});
 
-	it('rejects rounded or overflowing strings across numeric validators',
-		async () => {
-			const validators = [
-				new StringToNumberValSan(),
-				new MinValidator({ min: 0 }),
-				new MaxValidator({ max: 100 }),
-				new RangeValidator({ min: 0, max: 100 }),
-				new IntegerValidator(),
-				new DecimalValidator(),
-			];
-			for (const validator of validators) {
-				for (const input of [
-					'1.00000000000000001', '9007199254740993', '1e309',
-				]) {
-					const result = await validator.run(input);
-					expect(result.success).withContext(input).toBe(false);
-					expect(result.errors[0].code).toBe('number');
-				}
+	it('rejects rounded or overflowing strings across numeric validators', async () => {
+		const validators = [
+			new StringToNumberValSan(),
+			new MinValidator({ min: 0 }),
+			new MaxValidator({ max: 100 }),
+			new RangeValidator({ min: 0, max: 100 }),
+			new IntegerValidator(),
+			new DecimalValidator(),
+		];
+		for (const validator of validators) {
+			for (const input of [
+				'1.00000000000000001',
+				'9007199254740993',
+				'1e309',
+			]) {
+				const result = await validator.run(input);
+				expect(result.success, input).toBe(false);
+				expect(result.errors[0].code).toBe('number');
 			}
-		});
+		}
+	});
 });

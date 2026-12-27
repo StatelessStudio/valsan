@@ -1,4 +1,4 @@
-import 'jasmine';
+import { describe, expect, it } from 'vitest';
 import { NormalizingValSan, TestValSan } from './test-implementations';
 
 describe('ValSan - Normalization', () => {

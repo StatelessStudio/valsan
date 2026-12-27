@@ -1,4 +1,4 @@
-import 'jasmine';
+import { describe, expect, it } from 'vitest';
 import { PatternValidator } from '../../../../src';
 
 describe('PatternValidator', () => {

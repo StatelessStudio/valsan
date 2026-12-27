@@ -1,4 +1,5 @@
-// eslint-disable-next-line max-len
+import { describe, expect, it } from 'vitest';
+
 import { BearerTokenValSan } from '../../../../src/primitives';
 
 describe('BearerTokenValSan', () => {

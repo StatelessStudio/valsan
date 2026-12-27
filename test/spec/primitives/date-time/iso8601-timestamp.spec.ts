@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { Iso8601TimestampValSan } from '../../../../src/primitives';
 
 describe('Iso8601TimestampValSan', () => {
@@ -24,7 +25,7 @@ describe('Iso8601TimestampValSan', () => {
 			['2025-11-09T12:34:56.78Z', '2025-11-09T12:34:56.780Z'],
 		]) {
 			const result = await valSan.run(input);
-			expect(result.success).withContext(input).toBe(true);
+			expect(result.success, input).toBe(true);
 			if (result.success) {
 				expect(result.data.toISOString()).toBe(expected);
 			}
@@ -37,7 +38,7 @@ describe('Iso8601TimestampValSan', () => {
 			['2025-11-09T12:34+05:30', '2025-11-09T07:04:00.000Z'],
 		]) {
 			const result = await valSan.run(input);
-			expect(result.success).withContext(input).toBe(true);
+			expect(result.success, input).toBe(true);
 
 			if (result.success) {
 				expect(result.data.toISOString()).toBe(expected);
@@ -91,7 +92,7 @@ describe('Iso8601TimestampValSan', () => {
 			'2025-11-09T12:34:56.1234Z',
 		]) {
 			const result = await valSan.run(timestamp);
-			expect(result.success).withContext(timestamp).toBe(false);
+			expect(result.success, timestamp).toBe(false);
 		}
 	});
 

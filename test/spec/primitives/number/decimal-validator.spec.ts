@@ -1,4 +1,4 @@
-import 'jasmine';
+import { describe, expect, it } from 'vitest';
 import { DecimalValidator } from '../../../../src';
 
 describe('DecimalValidator', () => {
@@ -87,8 +87,7 @@ describe('DecimalValidator', () => {
 				const result = await validator.run(input);
 				expect(result.success).toBe(false);
 				if (!result.success) {
-					expect(result.errors[0].code)
-						.toBe('max_decimal_places');
+					expect(result.errors[0].code).toBe('max_decimal_places');
 				}
 			}
 		});
@@ -108,8 +107,7 @@ describe('DecimalValidator', () => {
 			const result2 = await validator.run(3.14);
 			expect(result2.success).toBe(false);
 			if (!result2.success) {
-				expect(result2.errors[0].code)
-					.toBe('max_decimal_places');
+				expect(result2.errors[0].code).toBe('max_decimal_places');
 			}
 		});
 
@@ -121,8 +119,7 @@ describe('DecimalValidator', () => {
 			const result2 = await validator.run(3.141592);
 			expect(result2.success).toBe(false);
 			if (!result2.success) {
-				expect(result2.errors[0].code)
-					.toBe('max_decimal_places');
+				expect(result2.errors[0].code).toBe('max_decimal_places');
 			}
 		});
 	});
@@ -145,8 +142,7 @@ describe('DecimalValidator', () => {
 				const result = await validator.run(input);
 				expect(result.success).toBe(false);
 				if (!result.success) {
-					expect(result.errors[0].code)
-						.toBe('exact_decimal_places');
+					expect(result.errors[0].code).toBe('exact_decimal_places');
 				}
 			}
 		});
@@ -158,8 +154,7 @@ describe('DecimalValidator', () => {
 				const result = await validator.run(input);
 				expect(result.success).toBe(false);
 				if (!result.success) {
-					expect(result.errors[0].code)
-						.toBe('exact_decimal_places');
+					expect(result.errors[0].code).toBe('exact_decimal_places');
 				}
 			}
 		});
@@ -172,8 +167,7 @@ describe('DecimalValidator', () => {
 		});
 
 		it(
-			'should prioritize exact decimal places over max ' +
-			'decimal places',
+			'should prioritize exact decimal places over max ' + 'decimal places',
 			async () => {
 				const validator = new DecimalValidator({
 					decimalPlaces: 2,
@@ -185,8 +179,7 @@ describe('DecimalValidator', () => {
 				const result2 = await validator.run(3.1);
 				expect(result2.success).toBe(false);
 				if (!result2.success) {
-					expect(result2.errors[0].code)
-						.toBe('exact_decimal_places');
+					expect(result2.errors[0].code).toBe('exact_decimal_places');
 				}
 			}
 		);

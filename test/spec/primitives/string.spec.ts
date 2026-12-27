@@ -1,4 +1,4 @@
-import 'jasmine';
+import { describe, expect, it } from 'vitest';
 import {
 	TrimSanitizer,
 	LowercaseSanitizer,
@@ -196,9 +196,7 @@ describe('String Primitives', () => {
 			});
 			const result = await validator.run('hello');
 			expect(result.success).toBe(false);
-			expect(result.errors[0].message).toBe(
-				'Must be uppercase letters only'
-			);
+			expect(result.errors[0].message).toBe('Must be uppercase letters only');
 		});
 
 		it('should use default error message', async () => {
@@ -215,9 +213,7 @@ describe('String Primitives', () => {
 			const validator = new PatternValidator({ pattern });
 			const result = await validator.run('123');
 			expect(result.success).toBe(false);
-			expect(result.errors[0].context?.['pattern']).toBe(
-				pattern.toString()
-			);
+			expect(result.errors[0].context?.['pattern']).toBe(pattern.toString());
 		});
 
 		it('should handle complex patterns', async () => {

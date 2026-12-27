@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { FqdnValSan } from '../../../../src/primitives/network/fqdn-valsan';
 
 describe('FqdnValSan', () => {

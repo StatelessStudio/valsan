@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 // eslint-disable-next-line max-len
 import { PortNumberValSan } from '../../../../src/primitives/network/port-number-valsan';
 
@@ -44,7 +45,7 @@ describe('PortNumberValSan', () => {
 	it('rejects blank strings and rounded fractions', async () => {
 		for (const input of ['', '  ', '1.00000000000000001']) {
 			const result = await valSan.run(input);
-			expect(result.success).withContext(input).toBe(false);
+			expect(result.success, input).toBe(false);
 			expect(result.errors[0].code).toBe('number');
 		}
 	});

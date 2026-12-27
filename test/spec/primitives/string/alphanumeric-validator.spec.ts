@@ -1,4 +1,4 @@
-import 'jasmine';
+import { describe, expect, it } from 'vitest';
 import { AlphanumericValidator } from '../../../../src/primitives/string';
 
 describe('AlphanumericValidator', () => {
@@ -44,9 +44,7 @@ describe('AlphanumericValidator', () => {
 			if (!result.success) {
 				// null and undefined return 'required'
 				const expectedCode =
-					input === null || input === undefined
-						? 'required'
-						: 'string';
+					input === null || input === undefined ? 'required' : 'string';
 				expect(result.errors[0].code).toBe(expectedCode);
 			}
 		}

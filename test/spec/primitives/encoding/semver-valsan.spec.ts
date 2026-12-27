@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { SemverValSan } from '../../../../src/primitives';
 
 describe('SemverValSan', () => {
@@ -134,7 +135,7 @@ describe('SemverValSan', () => {
 	it('rejects number input', async () => {
 		const validator = new SemverValSan();
 		const num: unknown = 123;
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+
 		const result = await validator.run(num as any); // eslint-disable-line
 		expect(result.success).toBe(false);
 		expect(result.errors[0].code).toBe('string');
@@ -143,7 +144,7 @@ describe('SemverValSan', () => {
 	it('rejects object input', async () => {
 		const validator = new SemverValSan();
 		const obj: unknown = { version: '1.0.0' };
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+
 		const result = await validator.run(obj as any); // eslint-disable-line
 		expect(result.success).toBe(false);
 		expect(result.errors[0].code).toBe('string');

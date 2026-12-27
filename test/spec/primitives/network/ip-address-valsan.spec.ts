@@ -1,4 +1,5 @@
-// eslint-disable-next-line max-len
+import { describe, expect, it } from 'vitest';
+
 import { IpAddressValSan } from '../../../../src/primitives';
 
 describe('IpAddressValSan', () => {
@@ -10,9 +11,7 @@ describe('IpAddressValSan', () => {
 	});
 
 	it('validates IPv6', async () => {
-		const result = await valSan.run(
-			'2001:0db8:85a3:0000:0000:8a2e:0370:7334'
-		);
+		const result = await valSan.run('2001:0db8:85a3:0000:0000:8a2e:0370:7334');
 
 		expect(result.success).toBe(true);
 	});
@@ -20,7 +19,7 @@ describe('IpAddressValSan', () => {
 	it('validates compressed IPv6', async () => {
 		for (const address of ['::', '::1', '2001:db8::1', 'fe80::1']) {
 			const result = await valSan.run(address);
-			expect(result.success).withContext(address).toBe(true);
+			expect(result.success, address).toBe(true);
 		}
 	});
 
@@ -78,7 +77,7 @@ describe('IpAddressValSan', () => {
 			'fe80::1%eth0',
 		]) {
 			const result = await valSan.run(address);
-			expect(result.success).withContext(address).toBe(false);
+			expect(result.success, address).toBe(false);
 		}
 	});
 

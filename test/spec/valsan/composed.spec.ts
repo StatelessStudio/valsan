@@ -1,4 +1,4 @@
-import 'jasmine';
+import { describe, expect, it } from 'vitest';
 import {
 	ComposedValSan,
 	TrimSanitizer,
@@ -27,7 +27,7 @@ describe('ComposedValSan', () => {
 		it('should throw error when created with no steps', () => {
 			expect(() => {
 				new ComposedValSan([]);
-			}).toThrowError('ComposedValSan requires at least one step');
+			}).toThrow('ComposedValSan requires at least one step');
 		});
 
 		it('should work with a single step', () => {
@@ -337,9 +337,7 @@ describe('ComposedValSan', () => {
 			});
 
 			const result1 = await validator.run('short@test.com');
-			const result2 = await validator.run(
-				'verylongemailaddress@example.com'
-			);
+			const result2 = await validator.run('verylongemailaddress@example.com');
 
 			expect(result1.success).toBe(true);
 			expect(result1.data).toBe('short@test.com');
@@ -371,9 +369,7 @@ describe('ComposedValSan', () => {
 
 			const result1 = await validator.run('test@example.com');
 			const result2 = await validator.run('a@b.c');
-			const result3 = await validator.run(
-				'verylongemailaddress@example.com'
-			);
+			const result3 = await validator.run('verylongemailaddress@example.com');
 
 			expect(result1.success).toBe(true);
 			expect(result2.success).toBe(false);

@@ -1,4 +1,4 @@
-import 'jasmine';
+import { describe, expect, it, vi } from 'vitest';
 import { ObjectValSan } from '../../../../src/primitives/object';
 import { TrimSanitizer } from '../../../../src/primitives/string';
 import { IntegerValidator } from '../../../../src/primitives/number';
@@ -194,7 +194,7 @@ describe('ObjectValSan', () => {
 	for (const input of [undefined, null]) {
 		it(`should preserve optional ${input} and skip schema`, async () => {
 			const nameValSan = new TrimSanitizer();
-			const runSpy = spyOn(nameValSan, 'run').and.callThrough();
+			const runSpy = vi.spyOn(nameValSan, 'run');
 			const valsan = new ObjectValSan({
 				schema: {
 					name: nameValSan,
@@ -325,36 +325,33 @@ describe('ObjectValSan', () => {
 		expect(result.errors[0].field).toBe('age');
 	});
 
-	it(
-		'should distinguish property names that contain dots in error paths',
-		async () => {
-			const valsan = new ObjectValSan({
-				schema: {
-					'user.email': new IntegerValidator(),
-					user: new ObjectValSan({
-						schema: {
-							email: new IntegerValidator(),
-						},
-					}),
-				},
-			});
+	it('should distinguish property names that contain dots in error paths', async () => {
+		const valsan = new ObjectValSan({
+			schema: {
+				'user.email': new IntegerValidator(),
+				user: new ObjectValSan({
+					schema: {
+						email: new IntegerValidator(),
+					},
+				}),
+			},
+		});
 
-			const result = await valsan.run({
-				'user.email': 'invalid',
-				user: { email: 'invalid' },
-			});
+		const result = await valsan.run({
+			'user.email': 'invalid',
+			user: { email: 'invalid' },
+		});
 
-			expect(result.success).toBe(false);
-			expect(result.errors.map((error) => error.field)).toEqual([
-				'user.email',
-				'user.email',
-			]);
-			expect(result.errors.map((error) => error.path)).toEqual([
-				['user.email'],
-				['user', 'email'],
-			]);
-		}
-	);
+		expect(result.success).toBe(false);
+		expect(result.errors.map((error) => error.field)).toEqual([
+			'user.email',
+			'user.email',
+		]);
+		expect(result.errors.map((error) => error.path)).toEqual([
+			['user.email'],
+			['user', 'email'],
+		]);
+	});
 
 	it('should detect unexpected fields', async () => {
 		const valsan = new ObjectValSan({
@@ -372,12 +369,10 @@ describe('ObjectValSan', () => {
 		expect(
 			result.errors.find((e) => e.code === 'unexpected_field')
 		).toBeDefined();
-		expect(
-			result.errors.find((e) => e.field === 'extraField')
-		).toBeDefined();
-		expect(
-			result.errors.find((e) => e.field === 'extraField')?.path
-		).toEqual(['extraField']);
+		expect(result.errors.find((e) => e.field === 'extraField')).toBeDefined();
+		expect(result.errors.find((e) => e.field === 'extraField')?.path).toEqual([
+			'extraField',
+		]);
 	});
 
 	it('should handle multiple unexpected fields', async () => {
@@ -449,16 +444,13 @@ describe('ObjectValSan', () => {
 			},
 		});
 
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		const result = await valsan.run({
 			name: 'John',
 			nullField: null,
 		});
 
 		expect(result.success).toBe(false);
-		expect(
-			result.errors.find((e) => e.field === 'nullField')
-		).toBeDefined();
+		expect(result.errors.find((e) => e.field === 'nullField')).toBeDefined();
 	});
 
 	it('should handle nested errors with field path prefixing', async () => {
@@ -576,9 +568,7 @@ describe('ObjectValSan', () => {
 		});
 
 		expect(result.success).toBe(false);
-		expect(result.errors.some((e) => e.code === 'unexpected_field')).toBe(
-			true
-		);
+		expect(result.errors.some((e) => e.code === 'unexpected_field')).toBe(true);
 	});
 
 	it('should reject inherited schema member names as extras', async () => {
@@ -595,8 +585,8 @@ describe('ObjectValSan', () => {
 			});
 
 			expect(result.success).toBe(false);
-			expect(result.errors).toContain(
-				jasmine.objectContaining({
+			expect(result.errors).toContainEqual(
+				expect.objectContaining({
 					field: key,
 					code: 'unexpected_field',
 				})
@@ -707,7 +697,6 @@ describe('ObjectValSan', () => {
 		expect((result.data as any)?.address?.city).toBe('Springfield');
 	});
 
-	// eslint-disable-next-line max-len
 	it('should reject additional properties in nested objects by default', async () => {
 		const addressValSan = new ObjectValSan({
 			schema: {
@@ -731,9 +720,7 @@ describe('ObjectValSan', () => {
 		});
 
 		expect(result.success).toBe(false);
-		expect(result.errors.some((e) => e.code === 'unexpected_field')).toBe(
-			true
-		);
+		expect(result.errors.some((e) => e.code === 'unexpected_field')).toBe(true);
 	});
 
 	it('should handle mixed allow settings in nested objects', async () => {
@@ -766,7 +753,6 @@ describe('ObjectValSan', () => {
 		expect(result.errors.some((e) => e.field === 'email')).toBe(true);
 	});
 
-	// eslint-disable-next-line max-len
 	it('should preserve all additional properties with original values', async () => {
 		const valsan = new ObjectValSan({
 			schema: {

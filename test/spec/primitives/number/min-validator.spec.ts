@@ -1,4 +1,4 @@
-import 'jasmine';
+import { describe, expect, it } from 'vitest';
 import { MinValidator } from '../../../../src';
 
 describe('MinValidator', () => {
@@ -30,9 +30,7 @@ describe('MinValidator', () => {
 
 	it('rejects inexact bigint inputs', async () => {
 		const validator = new MinValidator({ min: 0 });
-		const result = await validator.run(
-			9007199254740993n
-		);
+		const result = await validator.run(9007199254740993n);
 		expect(result.success).toBe(false);
 		expect(result.errors[0].code).toBe('number');
 	});
