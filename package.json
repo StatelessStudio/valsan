@@ -11,7 +11,7 @@
 		"prepare": "npm run build",
 		"preview": "vite preview",
 		"typecheck": "tsc -p tsconfig.json --noEmit",
-		"lint": "eslint . --fix && prettier --write .",
+		"lint": "eslint . --fix && prettier --write . --log-level warn",
 		"lint:check": "prettier --check . && eslint .",
 		"test": "npm run lint && npm run typecheck && npm run test:run",
 		"test:ci": "npm run lint:check && npm run typecheck && npm run test:run",
