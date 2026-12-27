@@ -17,7 +17,7 @@ All options are optional and have sensible defaults. See validator docs for deta
 
 ## Schema Metadata
 
-Built-in Valsans provide a title and description through `getTitle()` and `getDescription()` for schema documentation and JSON Schema output. Instance options override those defaults:
+Built-in Valsans provide a title description, and example through `getTitle()`, `getDescription()`, and `getExample()` for schema documentation and JSON Schema output. Instance options override those defaults:
 
 ```typescript
 import { MacAddressValSan } from 'valsan';
@@ -28,16 +28,18 @@ const macAddress = new MacAddressValSan({
 
 console.log(macAddress.getTitle());       // "MAC Address"
 console.log(macAddress.getDescription()); // "The MAC address of the Wi-Fi NIC"
+console.log(macAddress.getExample()); // An example MAC address
 ```
 
 `getValidationDescription()` combines the Valsan description with its rule helper text. Composed Valsans include helper text from each step.
 
-Custom Valsans can provide intrinsic defaults by overriding the `title` and `description` fields:
+Custom Valsans can provide intrinsic defaults by overriding the `title`, `description`, and example fields:
 
 ```typescript
 class MyValSan extends ValSan<string, string> {
     override title = 'My value';
     override description = 'A value with custom validation.';
+    override example = 'MyValue';
     // Implement the remaining ValSan methods.
 }
 ```

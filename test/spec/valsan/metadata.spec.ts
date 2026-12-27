@@ -94,6 +94,71 @@ describe('ValSan metadata', () => {
 		expect(original.getTitle()).toBe('MAC Address');
 	});
 
+	it('overrides built-in examples without changing their defaults', () => {
+		const original = new MacAddressValSan();
+		const customized = new MacAddressValSan({ example: 'custom MAC' });
+
+		expect(original.example).toBe('00:1A:2B:3C:4D:5E');
+		expect(original.getExample()).toBe(original.example);
+		expect(customized.getExample()).toBe('custom MAC');
+	});
+
+	it('preserves, replaces, and clears copied examples independently', () => {
+		const original = new EmailValidator({
+			example: 'initial@example.com',
+		});
+		const preserved = original.copy({ isOptional: true });
+		const replaced = preserved.copy({ example: 'new@example.com' });
+		const cleared = replaced.copy({ example: '' });
+		const copiedDefault = new EmailValidator().copy({ isOptional: true });
+
+		expect(preserved.getExample()).toBe('initial@example.com');
+		expect(replaced.getExample()).toBe('new@example.com');
+		expect(cleared.getExample()).toBe('');
+		expect(original.getExample()).toBe('initial@example.com');
+		expect(copiedDefault.getExample()).toBe('test@example.com');
+		expect(new EmailValidator({ example: '' }).getExample()).toBe('');
+	});
+
+	it('supports examples on array, object, and composed Valsans', () => {
+		const schema = new TestValSan();
+		const object = new ObjectValSan({
+			schema: { value: schema },
+			example: 'object',
+		});
+		const array = new ArrayValSan({ schema, example: 'array' });
+		const composed = new ComposedValSan([schema], { example: 'composed' });
+
+		for (const [valSan, example] of [
+			[object, 'object'],
+			[array, 'array'],
+			[composed, 'composed'],
+		] as const) {
+			expect(valSan.getExample()).toBe(example);
+			expect(valSan.copy({ isOptional: true }).getExample())
+				.toBe(example);
+			expect(valSan.copy({ example: 'replacement' }).getExample())
+				.toBe('replacement');
+			expect(valSan.getExample()).toBe(example);
+		}
+
+		expect(new ComposedValSan([schema]).getExample()).toBe('');
+	});
+
+	it('exposes option overrides for custom example fields', () => {
+		class CustomExampleValSan extends TestValSan {
+			protected override example = 'custom default';
+		}
+
+		const original = new CustomExampleValSan();
+		const copy = original.copy({ example: 'custom override' });
+
+		expect(original.getExample()).toBe('custom default');
+		expect(copy.getExample()).toBe('custom override');
+		expect(new CustomExampleValSan({ example: 'option' }).getExample())
+			.toBe('option');
+	});
+
 	it(
 		'combines explicit descriptions with rule helper text',
 		() => {

@@ -44,6 +44,10 @@ export interface ValSanOptions {
 	 */
 	description?: string;
 	/**
+	 * Example value for schema documentation.
+	 */
+	example?: string;
+	/**
 	 * If true, null values will pass validation without running validation or
 	 * sanitization steps.
 	 * @default false
@@ -67,9 +71,9 @@ export interface ValSanOptions {
 export interface RunsLikeAValSan<TInput = unknown, TOutput = TInput> {
 	readonly type: ValSanTypes;
 	readonly format?: string;
-	readonly example: string;
 	readonly getTitle: () => string;
 	readonly getDescription: () => string | undefined;
+	readonly getExample: () => string | undefined;
 	readonly getValidationDescription?: () => string | undefined;
 	readonly getRuleHelperTexts?: () => string[];
 	readonly options: ValSanOptions;
