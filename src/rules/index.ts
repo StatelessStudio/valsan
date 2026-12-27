@@ -1,1 +1,1 @@
-export { Rule, RuleSet } from './rule';
+export { type Rule, type RuleSet } from './rule';

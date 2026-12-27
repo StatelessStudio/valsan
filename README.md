@@ -111,6 +111,9 @@ Compose your own validators from built-in primitives:
 - [Options](docs/using-options.md)
 - [Rules](docs/rules.md)
 
-## Contributing & Development
+## Contributing
 
-See [contributing.md](docs/contributing/contributing.md) for information on how to develop or contribute to this project!
+- [Contributing Guide](./CONTRIBUTING.md)
+- [Setup Guide](./docs/contributing/setup.md)
+- [Development Guide](./docs/contributing/development.md)
+

@@ -1,4 +1,8 @@
-import { ValSan, ValidationResult, ValSanOptions } from '../../valsan';
+import {
+	ValSan,
+	type ValidationResult,
+	type ValSanOptions,
+} from '../../valsan';
 import { ValSanTypes } from '../../types/types';
 import { isNumeric } from './is-numeric';
 import { numberRule } from './number-rules';

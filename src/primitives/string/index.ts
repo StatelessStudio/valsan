@@ -1,19 +1,25 @@
-export { AlphaValidator, AlphaValidatorOptions } from './alpha-validator';
+export { AlphaValidator, type AlphaValidatorOptions } from './alpha-validator';
 export { AlphanumericValidator } from './alphanumeric-validator';
-export { SlugValSan, SlugValSanOptions } from './slug-validator';
+export { SlugValSan, type SlugValSanOptions } from './slug-validator';
 export { TrimSanitizer } from './trim-sanitizer';
 export { LowercaseSanitizer } from './lowercase-sanitizer';
 export { UppercaseSanitizer } from './uppercase-sanitizer';
 export {
 	MinLengthValidator,
-	MinLengthValidatorOptions,
+	type MinLengthValidatorOptions,
 } from './min-length-validator';
 export {
 	MaxLengthValidator,
-	MaxLengthValidatorOptions,
+	type MaxLengthValidatorOptions,
 } from './max-length-validator';
-export { PatternValidator, PatternValidatorOptions } from './pattern-validator';
-export { LengthValidator, LengthValidatorOptions } from './length-validator';
+export {
+	PatternValidator,
+	type PatternValidatorOptions,
+} from './pattern-validator';
+export {
+	LengthValidator,
+	type LengthValidatorOptions,
+} from './length-validator';
 
 export { isString } from './is-string';
 

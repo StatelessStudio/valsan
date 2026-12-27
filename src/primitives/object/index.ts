@@ -1,1 +1,1 @@
-export { ObjectValSan, ObjectValSanOptions } from './object-valsan';
+export { ObjectValSan, type ObjectValSanOptions } from './object-valsan';

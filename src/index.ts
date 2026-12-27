@@ -1,19 +1,26 @@
+/**
+ * Export the public library here.
+ *
+ * See docs/guides/public-exports.md for
+ *  detailed conventions on naming, export patterns,
+ *  and package.json configuration.
+ */
 export {
 	ValSan,
-	ValSanOptions,
-	ValidationError,
-	ValidationResult,
-	SanitizeResult,
-	RunsLikeAValSan,
+	type ValSanOptions,
+	type ValidationError,
+	type ValidationResult,
+	type SanitizeResult,
+	type RunsLikeAValSan,
 } from './valsan';
 
 export * from './errors';
 
-export { ComposedValSan, ComposedValSanOptions } from './valsan-composed';
+export { ComposedValSan, type ComposedValSanOptions } from './valsan-composed';
 
 export {
-	ObjectSchema,
-	ObjectSanitizationResult,
+	type ObjectSchema,
+	type ObjectSanitizationResult,
 	ObjectSanitizer,
 } from './object-sanitizer';
 

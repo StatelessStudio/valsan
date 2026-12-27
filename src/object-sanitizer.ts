@@ -1,4 +1,7 @@
-import { ObjectSchema, ObjectValSan } from './primitives/object/object-valsan';
+import {
+	type ObjectSchema,
+	ObjectValSan,
+} from './primitives/object/object-valsan';
 import { SanitizeResult, ValidationError } from './valsan';
 
 /**
@@ -28,9 +31,7 @@ export class ObjectSanitizer {
 		});
 	}
 
-	async run(
-		input: Record<string, unknown>
-	): Promise<ObjectSanitizationResult> {
+	async run(input: Record<string, unknown>): Promise<ObjectSanitizationResult> {
 		const result = await this.valsan.run(input);
 
 		return {
@@ -45,4 +46,4 @@ export class ObjectSanitizer {
 /**
  * @deprecated Use ObjectValSan instead.
  */
-export { ObjectSchema } from './primitives/object/object-valsan';
+export { type ObjectSchema } from './primitives/object/object-valsan';
