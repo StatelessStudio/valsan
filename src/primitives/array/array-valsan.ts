@@ -45,6 +45,18 @@ export class ArrayValSan extends ValSan<unknown[], unknown[]> {
 		super(options);
 	}
 
+	public override getExample(): unknown {
+		const example = super.getExample();
+
+		if (example !== undefined) {
+			return example;
+		}
+
+		const itemExample = this.schema.getExample();
+
+		return itemExample === undefined ? undefined : [itemExample];
+	}
+
 	public override rules() {
 		return {
 			array: {

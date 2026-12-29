@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
 	AlphaValidator,
 	AlphanumericValidator,
@@ -140,6 +140,201 @@ describe('ValSan metadata', () => {
 		}
 
 		expect(new ComposedValSan([schema]).getExample()).toBeUndefined();
+	});
+
+	it('collects required object examples and omits optional fields', () => {
+		const optional = new TestValSan({ example: 'optional', isOptional: true });
+		const optionalSpy = vi.spyOn(optional, 'getExample');
+		const missingOptional = new TestValSan({ isUndefinable: true });
+		const object = new ObjectValSan({
+			schema: {
+				email: new EmailValidator(),
+				optional,
+				missingOptional,
+				nullable: new TestValSan({ example: null, isNullable: true }),
+			},
+		});
+
+		expect(object.getExample()).toEqual({
+			email: 'test@example.com',
+			nullable: null,
+		});
+		expect(optionalSpy).not.toHaveBeenCalled();
+		expect(
+			new ObjectValSan({
+				schema: {
+					value: new TestValSan({
+						example: 'required',
+						isOptional: true,
+						isUndefinable: false,
+					}),
+				},
+			}).getExample()
+		).toEqual({ value: 'required' });
+		expect(
+			new ObjectValSan({
+				schema: {
+					value: new TestValSan({
+						isOptional: true,
+						isUndefinable: false,
+					}),
+				},
+			}).getExample()
+		).toBeUndefined();
+	});
+
+	it('handles missing required examples and empty objects', () => {
+		const missing = new TestValSan();
+		const optional = new TestValSan({ isOptional: true });
+
+		expect(new ObjectValSan({ schema: {} }).getExample()).toEqual({});
+		expect(
+			new ObjectValSan({ schema: { optional } }).getExample()
+		).toBeUndefined();
+		expect(
+			new ObjectValSan({
+				schema: { email: new EmailValidator(), missing },
+			}).getExample()
+		).toBeUndefined();
+		expect(
+			new ObjectValSan({
+				schema: { nested: new ObjectValSan({ schema: { missing } }) },
+			}).getExample()
+		).toBeUndefined();
+		expect(
+			new ObjectValSan({
+				schema: { nested: new ObjectValSan({ schema: {} }) },
+			}).getExample()
+		).toEqual({ nested: {} });
+	});
+
+	it('builds nested object and array examples and preserves own keys', () => {
+		const object = new ObjectValSan({
+			schema: {
+				['__proto__']: new TestValSan({ example: 'own key' }),
+				items: new ArrayValSan({
+					schema: new ObjectValSan({
+						schema: {
+							email: new EmailValidator(),
+							flags: new ArrayValSan({
+								schema: new TestValSan({ example: false }),
+							}),
+						},
+					}),
+				}),
+			},
+		});
+		const example = object.getExample();
+
+		expect(example).toEqual({
+			['__proto__']: 'own key',
+			items: [{ email: 'test@example.com', flags: [false] }],
+		});
+		expect(Object.getOwnPropertyDescriptor(example, '__proto__')).toMatchObject(
+			{
+				value: 'own key',
+			}
+		);
+	});
+
+	it('wraps defined items and preserves explicit empty arrays', () => {
+		for (const example of [null, false, 0, '', []]) {
+			const item = new TestValSan({ example });
+			expect(new ArrayValSan({ schema: item }).getExample()).toEqual([example]);
+		}
+
+		const missing = new TestValSan();
+		expect(new ArrayValSan({ schema: missing }).getExample()).toBeUndefined();
+		expect(
+			new ArrayValSan({ schema: missing, example: [] }).getExample()
+		).toEqual([]);
+		expect(
+			new ArrayValSan({
+				schema: new EmailValidator(),
+				example: ['custom@example.com'],
+			}).getExample()
+		).toEqual(['custom@example.com']);
+	});
+
+	it('uses the first defined composed step example without running the steps', () => {
+		const empty = new TrimSanitizer();
+		const first = new EmailValidator();
+		const last = new TestValSan({ example: 'last' });
+		const emptySpy = vi.spyOn(empty, 'getExample');
+		const firstSpy = vi.spyOn(first, 'getExample');
+		const lastSpy = vi.spyOn(last, 'getExample');
+		const runSpy = vi.spyOn(first, 'run');
+
+		expect(new ComposedValSan([empty, first, last]).getExample()).toBe(
+			'test@example.com'
+		);
+		expect(emptySpy).toHaveBeenCalledOnce();
+		expect(firstSpy).toHaveBeenCalledOnce();
+		expect(lastSpy).not.toHaveBeenCalled();
+		expect(runSpy).not.toHaveBeenCalled();
+		expect(new ComposedValSan([empty]).getExample()).toBeUndefined();
+		expect(
+			new ComposedValSan([empty, new IntegerValidator()]).getExample()
+		).toBe('42');
+
+		for (const example of [null, false, 0, '']) {
+			expect(
+				new ComposedValSan([
+					new TestValSan({ example }),
+					new EmailValidator(),
+				]).getExample()
+			).toBe(example);
+		}
+	});
+
+	it('nests aggregate examples and preserves copied overrides', () => {
+		const child = new EmailValidator();
+		const object = new ObjectValSan({ schema: { email: child } });
+		const array = new ArrayValSan({ schema: object });
+		const composed = new ComposedValSan([new TrimSanitizer(), array]);
+
+		expect(composed.getExample()).toEqual([{ email: 'test@example.com' }]);
+		expect(object.copy({ example: undefined }).getExample()).toEqual({
+			email: 'test@example.com',
+		});
+		expect(array.copy({ example: undefined }).getExample()).toEqual([
+			{ email: 'test@example.com' },
+		]);
+		expect(composed.copy({ example: undefined }).getExample()).toEqual([
+			{ email: 'test@example.com' },
+		]);
+
+		for (const example of [null, false, 0, '']) {
+			expect(object.copy({ example }).getExample()).toBe(example);
+			expect(array.copy({ example }).getExample()).toBe(example);
+			expect(composed.copy({ example }).getExample()).toBe(example);
+		}
+	});
+
+	it('uses subclass example defaults before aggregate fallbacks', () => {
+		class DefaultObject extends ObjectValSan {
+			protected override example = 'object default';
+		}
+		class DefaultArray extends ArrayValSan {
+			protected override example = 'array default';
+		}
+		class DefaultComposed extends ComposedValSan {
+			protected override example = 'composed default';
+		}
+
+		const email = new EmailValidator();
+		const object = new DefaultObject({ schema: { email } });
+		const array = new DefaultArray({ schema: email });
+		const composed = new DefaultComposed([email]);
+
+		expect(object.getExample()).toBe('object default');
+		expect(array.getExample()).toBe('array default');
+		expect(composed.getExample()).toBe('composed default');
+		expect(object.copy({ example: 'override' }).getExample()).toBe('override');
+		expect(array.copy({ example: 'override' }).getExample()).toBe('override');
+		expect(composed.copy({ example: 'override' }).getExample()).toBe(
+			'override'
+		);
 	});
 
 	it('exposes option overrides for custom example fields', () => {

@@ -90,3 +90,13 @@ class EmailAddressValSan extends ComposedValSan<string, string> {
 	// Define the composition in the constructor.
 }
 ```
+
+## Examples
+
+`getExample()` returns an explicit `example` set on the ComposedValSan, if defined. Otherwise it returns the first step example that is not `undefined`, in step order. If no step provides an example, getExample() returns `undefined`.
+
+```typescript
+const email = new ComposedValSan([new TrimSanitizer(), new EmailValidator()]);
+
+email.getExample(); // 'test@example.com'
+```
