@@ -68,6 +68,38 @@ export class ObjectValSan extends ValSan<
 		super(options);
 	}
 
+	public override getExample(): unknown {
+		const example = super.getExample();
+		if (example !== undefined) {
+			return example;
+		}
+
+		const entries = Object.entries(this.schema);
+		if (entries.length === 0) {
+			return {};
+		}
+
+		const examples: [string, unknown][] = [];
+
+		for (const [key, validator] of entries) {
+			const options = validator.options;
+			const isUndefinable =
+				options.isUndefinable ?? options.isOptional ?? false;
+			if (isUndefinable) {
+				continue;
+			}
+
+			const childExample = validator.getExample();
+			if (childExample === undefined) {
+				return undefined;
+			}
+
+			examples.push([key, childExample]);
+		}
+
+		return examples.length > 0 ? Object.fromEntries(examples) : undefined;
+	}
+
 	public override rules() {
 		return {
 			object: {

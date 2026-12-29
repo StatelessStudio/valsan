@@ -76,6 +76,27 @@ export class ComposedValSan<TInput = unknown, TOutput = TInput>
 		return [...this.steps];
 	}
 
+	public override getExample(): unknown {
+		const example = super.getExample();
+
+		// First, use an explicit example
+		if (example !== undefined) {
+			return example;
+		}
+
+		// Next, use the first defined step example
+		for (const step of this.steps) {
+			const stepExample = step.getExample();
+
+			if (stepExample !== undefined) {
+				return stepExample;
+			}
+		}
+
+		// No example found in any step
+		return undefined;
+	}
+
 	public copy(options: ComposedValSanOptions): ComposedValSan<TInput, TOutput> {
 		const constructor = this.constructor as new (
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
